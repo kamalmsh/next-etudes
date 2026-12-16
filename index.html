@@ -603,7 +603,7 @@ function pickPhotoFallback(){
  inp.click();
 }
 function shotDialog(){
- dlg.innerHTML=`<h2>Photo prise</h2><img class="ph" src="${pendingShot}" style="max-height:200px;object-fit:cover">
+ dlg.innerHTML=`<h2>Photo prise</h2><img class="ph" src="${pendingShot}" style="display:block;width:100%;max-height:200px;object-fit:cover;margin-bottom:12px">
  <label>Où classer cette photo ?</label>
  <select id="shotDest" onchange="shotTargets()">
   <option value="reception">Réception technique</option>
