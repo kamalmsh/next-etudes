@@ -60,7 +60,9 @@ const PHASES=["Fondations","Semelles","Longrines","Remblai sous dallage","Dallag
 const RECEPT=["Fonds de fouille","Béton de propreté","Coffrage et ferraillage des fondations","Longrines","Dallage","Poteaux et voiles","Coffrage et ferraillage des planchers","Avant coulage du béton","Topographique"];
 const CATS=["Plans d'architecture","Plans de structure et béton armé","Plans de coffrage","Plans de ferraillage","Plans de masse","CPS","Notes de calcul","Rapports de chantier","Rapports qualité","PV de réception","Fiches de non-conformité","Fiches techniques","Modes opératoires","Photos","Correspondances","Autres documents"];
 const GRAVITE=["Majeure","Modérée","À évaluer"];
-const COLLS=['chantiers','immeubles','receptions','nc','docs','taches','notes','historique','photos','memoire','dossiers','carnet','agenda','checklists','corbeille'];
+const NIVEAUX=["Sous-sol","PH RDC","PH 1er étage","PH 2e étage","PH 3e étage","PH 4e étage","Toiture"];
+const niveaux=()=>NIVEAUX.concat(DB&&Array.isArray(DB.phases)?DB.phases:[]);
+const COLLS=['chantiers','immeubles','receptions','nc','docs','taches','notes','historique','photos','memoire','dossiers','carnet','agenda','checklists','corbeille','phases'];
 let seed={chantiers:[],immeubles:[],receptions:[],nc:[],docs:[],taches:[],notes:[],historique:[]};
 
 /* ---- données : chargement, normalisation, sauvegarde ---- */
@@ -216,7 +218,7 @@ function receptions(){
  let list=DB.receptions.filter(x=>match(x)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  $('#app').innerHTML=`<div class="row"><h2 class="sp">Réceptions techniques</h2><button class="alt" onclick="go('calendrier')">Calendrier</button><button onclick="editItem('receptions')">+ Ajouter</button></div>${searchBox('Type, immeuble, observation…','q')}`+
  (list.length?list.map(r=>{let d28=r.coulage?new Date(new Date(r.coulage).getTime()+28*864e5).toISOString().slice(0,10):'';
- return card(`<h3>${esc(r.type)}</h3><p class="muted">${esc(r.chantier)} • ${esc(r.immeuble)} • ${esc(r.date)}</p>
+ return card(`<h3>${esc(r.type)}</h3><p class="muted">${esc(r.chantier)} • ${esc(r.immeuble)} • ${esc(r.date)}${r.niveau?' • '+esc(r.niveau):''}</p>
  <span class="badge ${r.resultat==='Conforme'?'green':r.resultat==='Non conforme'?'red':'orange'}">${esc(r.resultat)}</span>
  <p>${esc(r.observations||'')}</p>${r.reserves?`<p><span class="badge orange">Réserves</span> ${esc(r.reserves)}</p>`:''}<p class="muted">Recommandations : ${esc(r.recommandations||'—')}<br>Responsable : ${esc(r.responsable||'—')} • PV : ${esc(r.pv||'—')}${r.coulage?`<br>Coulage : ${esc(r.coulage)} • Contrôle 28 jours : <b>${d28}</b>`:''}</p>${photoStrip(r)}
  <div class="row"><button class="small" onclick="genDoc('pv','${r.id}')">PV PDF</button><button class="small alt" onclick="genDoc('pv','${r.id}','doc')">Word</button></div><br>${itemActions('receptions',r.id)}`)}).join(''):empty('Aucune réception enregistrée','Enregistrez chaque réception technique : type, immeuble, résultat, observations et photos.','+ Nouvelle réception',"editItem('receptions')"));
@@ -237,7 +239,7 @@ function nc(){
  let list=DB.nc.filter(x=>match(x)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
  $('#app').innerHTML=listHead('Non-conformités','nc')+
  (list.length?list.map(x=>card(`<h3>${esc(x.numero||'NC')} — ${esc(x.element||'')}</h3>
- <p class="muted">${esc(x.chantier)} • ${esc(x.immeuble)} • ${esc(x.date||'')}</p><span class="badge ${x.statut==='Clôturée'?'green':'red'}">${esc(x.statut)}</span>${badgeFor(x.gravite)}
+ <p class="muted">${esc(x.chantier)} • ${esc(x.immeuble)}${x.niveau?' • '+esc(x.niveau):''} • ${esc(x.date||'')}</p><span class="badge ${x.statut==='Clôturée'?'green':'red'}">${esc(x.statut)}</span>${badgeFor(x.gravite)}
  <p>${esc(x.description||'')}</p>${x.risques?`<p class="muted"><b>Risques :</b> ${esc(x.risques)}</p>`:''}<p class="muted">Action corrective : ${esc(x.action||'—')}<br>Mode opératoire : ${esc(x.mode||'—')}<br>Vérification après reprise : ${esc(x.verif||'—')}<br>Validation BET : ${esc(x.validation||'—')}</p>${photoStrip(x)}
  <div class="row"><button class="small" onclick="genDoc('nc','${x.id}')">Fiche NC PDF</button>${x.statut!=='Clôturée'?`<button class="small alt" onclick="closeNC('${x.id}')">Clôturer</button>`:''}</div><br>${itemActions('nc',x.id)}`)).join(''):empty('Aucune non-conformité','Consignez chaque écart constaté : élément, gravité, risques, action corrective et vérification après reprise.','+ Nouvelle NC',"editItem('nc')"));
 }
@@ -343,7 +345,7 @@ function historique(){
  (list.length?list.map(h=>card(`<h3>${esc(h.titre)}</h3><p class="muted">${esc(h.date)} • ${esc(h.chantier||'')}</p><p>${esc(h.detail||'')}</p>${itemActions('historique',h.id)}`)).join(''):empty('Historique vide','Chaque ajout ou modification est consigné ici.','+ Ajouter une entrée',"editItem('historique')"));
 }
 function journalView(){
- $('#app').innerHTML=`<h2>Journal de chantier</h2>`+(DB.historique.length?DB.historique.slice().reverse().map(h=>card(`<h3>${esc(h.titre)}</h3><p class="muted">${esc(h.date)} • ${esc(h.chantier||'')}</p><p>${esc(h.detail||'')}</p>${h.photo?`<img class="ph" src="${esc(h.photo)}">`:''}`)).join(''):empty('Journal vide','Les actions faites dans l\'application s\'y inscrivent automatiquement.','',''));
+ $('#app').innerHTML=`<h2>Journal de chantier</h2>`+(DB.historique.length?DB.historique.slice().reverse().map(h=>card(`<h3>${esc(h.titre)}</h3><p class="muted">${esc(h.date)} • ${esc(h.chantier||'')}${h.niveau?' • '+esc(h.niveau):''}</p><p>${esc(h.detail||'')}</p>${h.photo?`<img class="ph" src="${esc(h.photo)}">`:''}`)).join(''):empty('Journal vide','Les actions faites dans l\'application s\'y inscrivent automatiquement.','',''));
 }
 function logHist(titre,detail){DB.historique.push({id:uid(),date:today(),titre,detail,chantier:DB.settings.project||''})}
 /* ---- assistant ---- */
@@ -400,17 +402,17 @@ function reportText(type,ch,obs){
  if(type==='qualite'||type==='reserves'){
   add('Réceptions non conformes ou en attente :');
   let bad=DB.receptions.filter(r=>r.resultat!=='Conforme');
-  if(bad.length)bad.forEach(r=>{wrap('- '+r.date+' '+r.type+' '+r.immeuble+' : '+r.resultat+(r.observations?' — '+r.observations:'')+(r.reserves?' — réserves : '+r.reserves:''),92).forEach(add)});else add('- Aucune');
+  if(bad.length)bad.forEach(r=>{wrap('- '+r.date+' '+r.type+' '+r.immeuble+(r.niveau?' ('+r.niveau+')':'')+' : '+r.resultat+(r.observations?' — '+r.observations:'')+(r.reserves?' — réserves : '+r.reserves:''),92).forEach(add)});else add('- Aucune');
   add('');
   add('Non-conformités à lever :');
   let open=DB.nc.filter(x=>x.statut!=='Clôturée');
-  if(open.length)open.forEach(x=>{wrap('- '+(x.numero||'NC')+' '+x.immeuble+' '+(x.element||'')+' ('+(x.gravite||'')+') : '+(x.description||'')+' — action : '+(x.action||'à définir'),92).forEach(add)});else add('- Aucune');
+  if(open.length)open.forEach(x=>{wrap('- '+(x.numero||'NC')+' '+x.immeuble+(x.niveau?' ('+x.niveau+')':'')+' '+(x.element||'')+' ('+(x.gravite||'')+') : '+(x.description||'')+' — action : '+(x.action||'à définir'),92).forEach(add)});else add('- Aucune');
   add('');
  }
  if(type==='journalier'||type==='hebdo'||type==='visite'){
   add('Réceptions de la période :');
   let rec=DB.receptions.filter(r=>r.date>=(type==='journalier'?today():from));
-  if(rec.length)rec.forEach(r=>{wrap('- '+r.date+' '+r.type+' '+r.immeuble+' : '+r.resultat,92).forEach(add)});else add('- Aucune');
+  if(rec.length)rec.forEach(r=>{wrap('- '+r.date+' '+r.type+' '+r.immeuble+(r.niveau?' ('+r.niveau+')':'')+' : '+r.resultat,92).forEach(add)});else add('- Aucune');
   add('');
   add('Non-conformités ouvertes : '+(DB.nc.filter(x=>x.statut!=='Clôturée').length));
   add('');
@@ -431,7 +433,7 @@ function genDoc(kind,id,fmt='pdf'){
   let r=DB.receptions.find(x=>x.id===id);if(!r)return notify('Réception introuvable.');
   title='PV de réception — '+r.type;
   body=['NEXT ÉTUDES — Bureau d\'études d\'ingénierie','PV DE RÉCEPTION TECHNIQUE','',
-   'Chantier : '+r.chantier,'Immeuble : '+r.immeuble,'Type de réception : '+r.type,'Date : '+r.date,
+   'Chantier : '+r.chantier,'Immeuble : '+r.immeuble,'Phase / niveau : '+(r.niveau||'—'),'Type de réception : '+r.type,'Date : '+r.date,
    'Résultat : '+r.resultat,'Responsable : '+(r.responsable||''),'',
    'Observations :',r.observations||'—','','Réserves :',r.reserves||'—','',
    'Recommandations :',r.recommandations||'—','',
@@ -440,7 +442,7 @@ function genDoc(kind,id,fmt='pdf'){
   let x=DB.nc.find(v=>v.id===id);if(!x)return notify('NC introuvable.');
   title='Fiche de non-conformité '+(x.numero||'');
   body=['NEXT ÉTUDES — Bureau d\'études d\'ingénierie','FICHE DE NON-CONFORMITÉ','',
-   'N° : '+(x.numero||''),'Chantier : '+x.chantier,'Immeuble : '+x.immeuble,'Élément : '+(x.element||''),
+   'N° : '+(x.numero||''),'Chantier : '+x.chantier,'Immeuble : '+x.immeuble,'Phase / niveau : '+(x.niveau||'—'),'Élément : '+(x.element||''),
    'Date : '+(x.date||''),'Gravité : '+(x.gravite||''),'Statut : '+x.statut,'',
    'Description :',x.description||'—','','Risques :',x.risques||'—','',
    'Action corrective demandée :',x.action||'—','','Mode opératoire de reprise :',x.mode||'—','',
@@ -464,12 +466,12 @@ function downloadDoc(title,body,fmt){
 const FIELDS={
  chantiers:[['nom','Nom du chantier','text'],['maitre','Maître d\'ouvrage','text'],['entreprise','Entreprise','text'],['bet','Bureau d\'études','text'],['architecte','Architecte','text'],['adresse','Adresse / localisation','text'],['debut','Date de début','date'],['infos','Informations générales','textarea'],['photo','Photo du chantier','photo'],['archive','Statut du chantier','archive']],
  immeubles:[['chantier','Chantier','text'],['numero','Numéro immeuble','text'],['phase','Phase','phase'],['avancement','Avancement (%)','number'],['obs','Observations','textarea'],['problemes','Problèmes constatés','textarea'],['photo','Photo avant / après','photo']],
- receptions:[['chantier','Chantier','text'],['immeuble','Immeuble','text'],['type','Type de réception','recept'],['date','Date','date'],['resultat','Résultat','resultat'],['observations','Observations','textarea'],['reserves','Réserves émises','textarea'],['recommandations','Recommandations','textarea'],['responsable','Responsable','text'],['pv','PV associé (n°)','text'],['coulage','Date de coulage (suivi 28 j)','date'],['photo','Photo','photo']],
- nc:[['numero','Numéro NC','text'],['chantier','Chantier','text'],['immeuble','Immeuble','text'],['element','Élément concerné','text'],['date','Date','date'],['description','Description du problème','textarea'],['gravite','Gravité','gravite'],['risques','Risques identifiés','textarea'],['action','Action corrective demandée','textarea'],['mode','Mode opératoire de reprise','textarea'],['verif','Vérification après reprise','textarea'],['validation','Validation du BET','text'],['statut','Statut','ncstatut'],['photo','Photo','photo']],
+ receptions:[['chantier','Chantier','text'],['immeuble','Immeuble','text'],['niveau','Phase / niveau','niveau'],['type','Type de réception','recept'],['date','Date','date'],['resultat','Résultat','resultat'],['observations','Observations','textarea'],['reserves','Réserves émises','textarea'],['recommandations','Recommandations','textarea'],['responsable','Responsable','text'],['pv','PV associé (n°)','text'],['coulage','Date de coulage (suivi 28 j)','date'],['photo','Photo','photo']],
+ nc:[['numero','Numéro NC','text'],['chantier','Chantier','text'],['immeuble','Immeuble','text'],['niveau','Phase / niveau','niveau'],['element','Élément concerné','text'],['date','Date','date'],['description','Description du problème','textarea'],['gravite','Gravité','gravite'],['risques','Risques identifiés','textarea'],['action','Action corrective demandée','textarea'],['mode','Mode opératoire de reprise','textarea'],['verif','Vérification après reprise','textarea'],['validation','Validation du BET','text'],['statut','Statut','ncstatut'],['photo','Photo','photo']],
  docs:[['nom','Nom','text'],['categorie','Catégorie','cat'],['chantier','Chantier','text'],['motscles','Immeuble / mots-clés','text'],['commentaire','Commentaire personnel','textarea'],['statut','Statut','docstatut'],['version','Version','text']],
  taches:[['titre','Titre','text'],['description','Description','textarea'],['chantier','Chantier','text'],['echeance','Date limite','date'],['priorite','Priorité','priorite'],['statut','Statut','tstatut']],
  notes:[['texte','À ne pas oublier','textarea'],['date','Date','date']],
- historique:[['titre','Titre','text'],['chantier','Chantier','text'],['date','Date','date'],['detail','Détail / décision / solution','textarea']]};
+ historique:[['titre','Titre','text'],['chantier','Chantier','text'],['niveau','Phase / niveau','niveau'],['date','Date','date'],['detail','Détail / décision / solution','textarea']]};
 const OPTS={phase:PHASES,recept:RECEPT,cat:CATS,resultat:['Conforme','Non conforme','En attente'],gravite:GRAVITE,priorite:['Faible','Moyenne','Haute','Urgente'],ncstatut:['Ouverte','En cours','À vérifier','Clôturée'],tstatut:['À faire','En cours','Terminée'],docstatut:['À consulter','En cours','Validé','Archivé'],archive:['Non','Archivé']};
 const REQUIRED={chantiers:['nom'],immeubles:['numero','chantier'],receptions:['type','immeuble','date'],nc:['immeuble','element','description'],docs:['nom'],taches:['titre'],notes:['texte'],historique:['titre']};
 const LABEL={};Object.keys(FIELDS).forEach(c=>FIELDS[c].forEach(f=>LABEL[f[0]]=f[1]));
@@ -482,6 +484,10 @@ function fieldHTML(f,it){
  if(OPTS[type]){
   let opts=OPTS[type].slice();if(v!==undefined&&v!==null&&v!==''&&opts.indexOf(String(v))<0)opts.unshift(String(v));
   return `<label>${esc(label)}</label><select name="${name}">${opts.map(o=>`<option ${String(v)===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ }
+ if(type==='niveau'){
+  let opts=niveaux();if(v&&opts.indexOf(String(v))<0)opts.push(String(v));
+  return `<label>${esc(label)}</label><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><select name="${name}" style="flex:1;margin-bottom:12px">${opts.map(o=>`<option ${String(v||'')===o?'selected':''}>${esc(o)}</option>`).join('')}</select><button type="button" class="alt small" style="margin-top:6px" onclick="addNiveau(this)">＋</button></div>`;
  }
  if(type==='number')return `<label>${esc(label)}</label><input name="${name}" type="number" min="0" max="100" step="1" value="${esc(v??'')}" inputmode="numeric">`;
  return `<label>${esc(label)}</label><input name="${name}" type="${type}" value="${esc(v??'')}">`;
@@ -516,6 +522,17 @@ function saveItem(e,coll,id){
  logHist('Mise à jour '+coll,(it.nom||it.titre||it.numero||it.texte||it.id)+'');
  save();dlg.close();render();
  return false;
+}
+function addNiveau(btn){
+ let box=btn.closest('.row'),sel=box.querySelector('select');
+ let v=prompt('Nouvelle phase / niveau (ex. PH 2e étage, Sous-sol, Toiture)');
+ if(!v)return;
+ v=v.trim();if(!v)return;
+ if(niveaux().indexOf(v)<0){DB.phases.push(v);save()}
+ let opt=document.createElement('option');opt.textContent=v;opt.selected=true;
+ Array.from(sel.options).forEach(o=>o.selected=false);
+ sel.appendChild(opt);
+ notify('Phase ajoutée : '+v);
 }
 function formError(e,name,msg){
  let el=e.target.querySelector(`[name="${name}"]`);
@@ -598,9 +615,18 @@ function shotDialog(){
   <option value="photo">Photos (classement complet)</option>
  </select>
  <div id="shotTargetWrap"></div>
+ <label>Phase / niveau</label><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><select id="shotNiveau" style="flex:1;margin-bottom:12px">${niveaux().map(o=>`<option>${esc(o)}</option>`).join('')}</select><button type="button" class="alt small" style="margin-top:6px" onclick="addShotNiveau(this)">＋</button></div>
  <label>Description / observation</label><textarea id="shotDesc" rows="2" placeholder="Ex : ferraillage semelle S5, enrobage insuffisant côté droit"></textarea>
  <div class="row"><button onclick="saveShot()">Enregistrer</button><button class="alt" onclick="dlg.close();pendingShot=null">Annuler</button></div>`;
  dlg.showModal();shotTargets();
+}
+function addShotNiveau(btn){
+ let box=btn.closest('.row'),sel=box.querySelector('select');
+ let v=prompt('Nouvelle phase / niveau (ex. PH 2e étage, Sous-sol, Toiture)');
+ if(!v)return;v=v.trim();if(!v)return;
+ if(niveaux().indexOf(v)<0){DB.phases.push(v);save()}
+ let opt=document.createElement('option');opt.textContent=v;opt.selected=true;
+ Array.from(sel.options).forEach(o=>o.selected=false);sel.appendChild(opt);
 }
 function shotTargets(){
  let dest=$('#shotDest').value,w=$('#shotTargetWrap'),opts=[],lab='';
@@ -621,12 +647,13 @@ function addRecordPhoto(rec,d){
 function saveShot(){
  if(!pendingShot)return;
  let dest=$('#shotDest').value,desc=(($('#shotDesc')||{}).value||'').trim(),tgt=$('#shotTarget')?$('#shotTarget').value:'',d=pendingShot;
- if(dest==='photo'){DB.photos.push({id:uid(),data:d,date:new Date().toISOString(),chantier:DB.settings.project||'',description:desc,destination:'Chantier',categorie:'',tag:'',immeuble:'',etage:'',element:'',ref:''});logHist('Photo ajoutée',desc||'Photo chantier');}
- else if(dest==='journal'){DB.historique.push({id:uid(),date:today(),titre:desc||'Photo chantier',detail:desc,chantier:DB.settings.project||'',photo:d});}
- else if(dest==='reception'||dest==='pv'){let r=DB.receptions.find(x=>x.id===tgt);if(!r)return notify('Choisissez une réception.');addRecordPhoto(r,d);if(desc&&!(r.observations||'').includes(desc))r.observations=(r.observations?r.observations+' — ':'')+desc;logHist(dest==='pv'?'Photo PV':'Photo réception',(r.type||'')+' '+(r.immeuble||''));}
- else if(dest==='nc'){let x=DB.nc.find(v=>v.id===tgt);if(!x)return notify('Choisissez une non-conformité.');addRecordPhoto(x,d);if(desc&&!(x.description||'').includes(desc))x.description=(x.description?x.description+' — ':'')+desc;logHist('Photo NC',(x.numero||'')+' '+(x.element||''));}
- else if(dest==='immeuble'){let x=DB.immeubles.find(v=>v.id===tgt);if(!x)return notify('Choisissez un immeuble.');addRecordPhoto(x,d);if(desc&&!(x.obs||'').includes(desc))x.obs=(x.obs?x.obs+' — ':'')+desc;logHist('Photo immeuble',x.numero||'');}
- else if(dest==='chantier'){let c=DB.chantiers.find(v=>v.id===tgt);if(!c)return notify('Choisissez un chantier.');addRecordPhoto(c,d);logHist('Photo chantier',c.nom||'');}
+ let niv=$('#shotNiveau')?$('#shotNiveau').value:'';
+ if(dest==='photo'){DB.photos.push({id:uid(),data:d,date:new Date().toISOString(),chantier:DB.settings.project||'',description:desc,destination:'Chantier',categorie:'',tag:'',immeuble:'',etage:'',element:'',ref:'',phase:niv});logHist('Photo ajoutée',desc||'Photo chantier');}
+ else if(dest==='journal'){DB.historique.push({id:uid(),date:today(),titre:desc||'Photo chantier',detail:desc,chantier:DB.settings.project||'',photo:d,niveau:niv});}
+ else if(dest==='reception'||dest==='pv'){let r=DB.receptions.find(x=>x.id===tgt);if(!r)return notify('Choisissez une réception.');if(!r.niveau&&niv)r.niveau=niv;addRecordPhoto(r,d);if(desc&&!(r.observations||'').includes(desc))r.observations=(r.observations?r.observations+' — ':'')+desc;logHist(dest==='pv'?'Photo PV':'Photo réception',(r.type||'')+' '+(r.immeuble||''));}
+ else if(dest==='nc'){let x=DB.nc.find(v=>v.id===tgt);if(!x)return notify('Choisissez une non-conformité.');if(!x.niveau&&niv)x.niveau=niv;addRecordPhoto(x,d);if(desc&&!(x.description||'').includes(desc))x.description=(x.description?x.description+' — ':'')+desc;logHist('Photo NC',(x.numero||'')+' '+(x.element||''));}
+ else if(dest==='immeuble'){let x=DB.immeubles.find(v=>v.id===tgt);if(!x)return notify('Choisissez un immeuble.');if(!x.niveau&&niv)x.niveau=niv;addRecordPhoto(x,d);if(desc&&!(x.obs||'').includes(desc))x.obs=(x.obs?x.obs+' — ':'')+desc;logHist('Photo immeuble',x.numero||'');}
+ else if(dest==='chantier'){let c=DB.chantiers.find(v=>v.id===tgt);if(!c)return notify('Choisissez un chantier.');if(!c.niveau&&niv)c.niveau=niv;addRecordPhoto(c,d);logHist('Photo chantier',c.nom||'');}
  pendingShot=null;
  if(save()){dlg.close();notify('Photo enregistrée');render()}
 }
@@ -667,7 +694,7 @@ function photosView(){
  <div class="row"><button class="alt" onclick="comparePhotos()">Comparer avant / après</button></div><div id="cmp"></div>
  <p class="muted">${list.length} photo(s).</p>
  ${list.length?`<div class="gallery">${list.map(p=>card(`<img src="${esc(p.data)}"><p><b>${esc(p.description||p.categorie||'Photo')}</b></p>
- <p class="muted">${esc(p.chantier)} • ${esc(p.immeuble||'')} ${esc(p.etage||'')}<br>${esc(p.element||'')} • ${esc(p.destination||'')} ${esc(p.ref||'')}<br>${esc(p.tag||'')} • ${esc((p.date||'').slice(0,16).replace('T',' '))}</p>
+ <p class="muted">${esc(p.chantier)} • ${esc(p.immeuble||'')} ${esc(p.etage||'')}${p.phase?' • '+esc(p.phase):''}<br>${esc(p.element||'')} • ${esc(p.destination||'')} ${esc(p.ref||'')}<br>${esc(p.tag||'')} • ${esc((p.date||'').slice(0,16).replace('T',' '))}</p>
  <div class="row"><button class="small alt" onclick="movePhoto('${p.id}')">Modifier</button><button class="small danger" onclick="delItem('photos','${p.id}')">Supprimer</button></div>`)).join('')}</div>`:empty('Aucune photo','Prenez une photo du ferraillage, du coffrage ou de la réserve, puis classez-la par immeuble et élément.','','')}`;
 }
 function stagePhotos(inp){pendingPhotos=[...inp.files];if(!pendingPhotos.length)return;classifyDialog()}
