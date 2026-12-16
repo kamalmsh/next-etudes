@@ -9,8 +9,8 @@
 header{margin:12px 12px 0;border-radius:26px;background:linear-gradient(135deg,#04122b,#0a2f5e 55%,#1476c6);color:#fff;padding:14px;display:block;position:relative;box-shadow:0 18px 40px #0a2f5e45;overflow:hidden}
 .hrow{display:flex;gap:10px;align-items:center;width:100%;position:relative;z-index:1}.htxt{min-width:0;flex:1}
 header:after{content:"";position:absolute;right:-45px;top:-70px;width:190px;height:190px;border-radius:50%;background:#38bdf833;border:28px solid #ffffff14}
-header img{width:46px;height:46px;flex:none;object-fit:contain;background:#fff;border-radius:17px;padding:4px;box-shadow:0 10px 24px #0005;z-index:1}
-header h1{font-size:17px;letter-spacing:.3px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header small{display:block;color:#c7def7;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill{display:block;margin-top:11px;background:#ffffff22;border:1px solid #ffffff33;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
+header img{width:42px;height:42px;flex:none;object-fit:contain;background:#fff;border-radius:17px;padding:4px;box-shadow:0 10px 24px #0005;z-index:1}
+header h1{font-size:14px;letter-spacing:.3px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header small{display:block;color:#c7def7;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill{display:block;margin-top:11px;background:#ffffff22;border:1px solid #ffffff33;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
 main{padding:18px 14px;max-width:960px;margin:auto;animation:up .35s ease}@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}.card{background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid #e2ecf7;border-radius:var(--r);padding:17px;box-shadow:0 10px 28px #0a2f5e12;margin-bottom:13px;transition:.2s}.card:active{transform:scale(.992)}
 .stat{font-size:31px;font-weight:900;color:var(--blue);letter-spacing:-.5px}.ico{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#e0f0ff,#f2f8ff);color:var(--sky);margin-bottom:10px}.ico svg{width:24px;height:24px}
@@ -25,10 +25,11 @@ dialog{border:0;border-radius:26px;width:min(94vw,660px);max-height:92vh;overflo
 img.ph{max-width:100%;border-radius:17px;margin-top:9px;border:1px solid var(--line)}
 .hero{background:linear-gradient(135deg,#071f42,#1476c6);color:#fff;border:0}.hero h3,.hero .muted{color:#fff}.hero .muted{opacity:.82}.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:11px}.quick button{min-height:70px;flex-direction:column;border-radius:20px}
 .modrow{display:flex;gap:12px;align-items:center;cursor:pointer;padding:2px 0}.modrow:active{opacity:.7}.empty{text-align:center;padding:26px 16px;color:var(--mut)}.empty b{display:block;color:var(--blue);font-size:16px;margin-bottom:6px}
-.topbtns{margin-left:auto;display:flex;gap:7px;z-index:2;flex:none}.topbtns button{padding:0;width:37px;height:37px;border-radius:12px;font-size:17px;flex:none}
+.topbtns{margin-left:auto;display:flex;gap:5px;z-index:2;flex:none}.topbtns button{padding:0;width:34px;height:34px;border-radius:11px;font-size:16px;flex:none}
 .phofield{margin-bottom:6px}.phofield .row{margin-top:4px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;pointer-events:none;background:#0a2f5e;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 14px 34px #0a2f5e55;z-index:60;max-width:88vw;text-align:center}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.gallery img{width:100%;height:150px;object-fit:cover;border-radius:16px}
+.pstrip{display:flex;gap:8px;overflow-x:auto;margin-top:9px;padding-bottom:2px}.pstrip img{height:96px;min-width:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex:none}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.compare img{width:100%;border-radius:16px}
 .storbar{height:9px;background:#e3edf9;border-radius:99px;overflow:hidden;margin:8px 0}
 .storbar i{display:block;height:100%;background:linear-gradient(90deg,#1476c6,#38bdf8)}
@@ -40,7 +41,7 @@ body.dark button.alt{background:#1b3555;color:#cfe8ff}body.dark .empty{color:#a9
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr}header h1{font-size:18px}header{padding:14px;gap:10px}main{padding:15px 11px}.card{padding:15px}h2{font-size:22px}.topbtns button{width:38px;height:38px;font-size:17px}}
 </style></head><body>
 <header><div class="hrow"><img src="logo.png" alt="NEXT ÉTUDES"><div class="htxt"><h1>NEXT ÉTUDES</h1><small>Assistant Chantier</small></div>
-<div class="topbtns"><button class="alt" onclick="quickAdd()" aria-label="Ajouter" title="Ajouter">+</button><button class="alt" onclick="go('recherche')" aria-label="Recherche globale" title="Recherche">⌕</button><button class="alt" onclick="go('parametres')" aria-label="Paramètres" title="Paramètres">⚙</button></div></div>
+<div class="topbtns"><button class="alt" onclick="capturePhoto()" aria-label="Prendre une photo" title="Prendre une photo" style="font-size:16px">📷</button><button class="alt" onclick="quickAdd()" aria-label="Ajouter" title="Ajouter">+</button><button class="alt" onclick="go('recherche')" aria-label="Recherche globale" title="Recherche">⌕</button></div></div>
 <span class="pill" id="hpill">● MANZAH BOUSKOURA</span></header>
 <main id="app"></main>
 <nav id="nav"></nav><dialog id="dlg"></dialog>
@@ -49,7 +50,7 @@ body.dark button.alt{background:#1b3555;color:#cfe8ff}body.dark .empty{color:#a9
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=(d=new Date())=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const VERSION='3.1';
+const VERSION='3.2';
 const PHASES=["Fondations","Semelles","Longrines","Remblai sous dallage","Dallage","Poteaux","Voiles","Plancher haut RDC","1er étage","2ème étage","3ème étage","4ème étage","Terrasse"];
 const RECEPT=["Fonds de fouille","Béton de propreté","Coffrage et ferraillage des fondations","Longrines","Dallage","Poteaux et voiles","Coffrage et ferraillage des planchers","Avant coulage du béton","Topographique"];
 const CATS=["Plans d'architecture","Plans de structure et béton armé","Plans de coffrage","Plans de ferraillage","Plans de masse","CPS","Notes de calcul","Rapports de chantier","Rapports qualité","PV de réception","Fiches de non-conformité","Fiches techniques","Modes opératoires","Photos","Correspondances","Autres documents"];
@@ -197,14 +198,14 @@ function chantiers(){
  let list=DB.chantiers.filter(x=>match(x));
  $('#app').innerHTML=listHead('Chantiers','chantiers')+
  (list.length?list.map(c=>card(`<h3>${esc(c.nom)} ${c.archive?'<span class="badge orange">Archivé</span>':''}</h3>
- <p class="muted">Maître d'ouvrage : ${esc(c.maitre||'—')} • Entreprise : ${esc(c.entreprise||'—')}<br>BET : ${esc(c.bet||'—')} • Architecte : ${esc(c.architecte||'—')}<br>${esc(c.adresse||'')} ${c.debut?'• Début '+esc(c.debut):''}</p><p>${esc(c.infos||'')}</p>${c.photo?`<img class="ph" src="${esc(c.photo)}">`:''}${itemActions('chantiers',c.id)}`)).join(''):empty('Aucun chantier','Créez le chantier que vous suivez pour y rattacher les immeubles et les réceptions.','+ Ajouter un chantier',"editItem('chantiers')"));
+ <p class="muted">Maître d'ouvrage : ${esc(c.maitre||'—')} • Entreprise : ${esc(c.entreprise||'—')}<br>BET : ${esc(c.bet||'—')} • Architecte : ${esc(c.architecte||'—')}<br>${esc(c.adresse||'')} ${c.debut?'• Début '+esc(c.debut):''}</p><p>${esc(c.infos||'')}</p>${photoStrip(c)}${itemActions('chantiers',c.id)}`)).join(''):empty('Aucun chantier','Créez le chantier que vous suivez pour y rattacher les immeubles et les réceptions.','+ Ajouter un chantier',"editItem('chantiers')"));
 }
 /* ---- immeubles ---- */
 function immeubles(){
  let list=DB.immeubles.filter(x=>match(x)).sort((a,b)=>String(a.numero).localeCompare(String(b.numero),'fr',{numeric:true}));
  $('#app').innerHTML=listHead('Immeubles & avancement','immeubles')+
  (list.length?list.map(x=>card(`<div class="row"><h3 class="sp">${esc(x.numero)}</h3><span class="badge">${esc(x.phase)}</span><b>${x.avancement||0} %</b></div>
- <div class="bar"><i style="width:${Math.min(100,+x.avancement||0)}%"></i></div><p class="muted">${esc(x.chantier)} • Mise à jour ${esc(x.maj||'')}</p><p>${esc(x.obs||'')}</p>${x.problemes?`<p><span class="badge red">Problème</span> ${esc(x.problemes)}</p>`:''}${x.photo?`<img class="ph" src="${esc(x.photo)}">`:''}${itemActions('immeubles',x.id)}`)).join(''):empty('Aucun immeuble','Ajoutez les immeubles du chantier pour suivre leur phase et leur avancement.','+ Ajouter un immeuble',"editItem('immeubles')"));
+ <div class="bar"><i style="width:${Math.min(100,+x.avancement||0)}%"></i></div><p class="muted">${esc(x.chantier)} • Mise à jour ${esc(x.maj||'')}</p><p>${esc(x.obs||'')}</p>${x.problemes?`<p><span class="badge red">Problème</span> ${esc(x.problemes)}</p>`:''}${photoStrip(x)}${itemActions('immeubles',x.id)}`)).join(''):empty('Aucun immeuble','Ajoutez les immeubles du chantier pour suivre leur phase et leur avancement.','+ Ajouter un immeuble',"editItem('immeubles')"));
 }
 /* ---- réceptions ---- */
 function receptions(){
@@ -213,7 +214,7 @@ function receptions(){
  (list.length?list.map(r=>{let d28=r.coulage?new Date(new Date(r.coulage).getTime()+28*864e5).toISOString().slice(0,10):'';
  return card(`<h3>${esc(r.type)}</h3><p class="muted">${esc(r.chantier)} • ${esc(r.immeuble)} • ${esc(r.date)}</p>
  <span class="badge ${r.resultat==='Conforme'?'green':r.resultat==='Non conforme'?'red':'orange'}">${esc(r.resultat)}</span>
- <p>${esc(r.observations||'')}</p>${r.reserves?`<p><span class="badge orange">Réserves</span> ${esc(r.reserves)}</p>`:''}<p class="muted">Recommandations : ${esc(r.recommandations||'—')}<br>Responsable : ${esc(r.responsable||'—')} • PV : ${esc(r.pv||'—')}${r.coulage?`<br>Coulage : ${esc(r.coulage)} • Contrôle 28 jours : <b>${d28}</b>`:''}</p>${r.photo?`<img class="ph" src="${esc(r.photo)}">`:''}
+ <p>${esc(r.observations||'')}</p>${r.reserves?`<p><span class="badge orange">Réserves</span> ${esc(r.reserves)}</p>`:''}<p class="muted">Recommandations : ${esc(r.recommandations||'—')}<br>Responsable : ${esc(r.responsable||'—')} • PV : ${esc(r.pv||'—')}${r.coulage?`<br>Coulage : ${esc(r.coulage)} • Contrôle 28 jours : <b>${d28}</b>`:''}</p>${photoStrip(r)}
  <div class="row"><button class="small" onclick="genDoc('pv','${r.id}')">PV PDF</button><button class="small alt" onclick="genDoc('pv','${r.id}','doc')">Word</button></div><br>${itemActions('receptions',r.id)}`)}).join(''):empty('Aucune réception enregistrée','Enregistrez chaque réception technique : type, immeuble, résultat, observations et photos.','+ Nouvelle réception',"editItem('receptions')"));
 }
 function calendrier(){
@@ -233,7 +234,7 @@ function nc(){
  $('#app').innerHTML=listHead('Non-conformités','nc')+
  (list.length?list.map(x=>card(`<h3>${esc(x.numero||'NC')} — ${esc(x.element||'')}</h3>
  <p class="muted">${esc(x.chantier)} • ${esc(x.immeuble)} • ${esc(x.date||'')}</p><span class="badge ${x.statut==='Clôturée'?'green':'red'}">${esc(x.statut)}</span>${badgeFor(x.gravite)}
- <p>${esc(x.description||'')}</p>${x.risques?`<p class="muted"><b>Risques :</b> ${esc(x.risques)}</p>`:''}<p class="muted">Action corrective : ${esc(x.action||'—')}<br>Mode opératoire : ${esc(x.mode||'—')}<br>Vérification après reprise : ${esc(x.verif||'—')}<br>Validation BET : ${esc(x.validation||'—')}</p>${x.photo?`<img class="ph" src="${esc(x.photo)}">`:''}
+ <p>${esc(x.description||'')}</p>${x.risques?`<p class="muted"><b>Risques :</b> ${esc(x.risques)}</p>`:''}<p class="muted">Action corrective : ${esc(x.action||'—')}<br>Mode opératoire : ${esc(x.mode||'—')}<br>Vérification après reprise : ${esc(x.verif||'—')}<br>Validation BET : ${esc(x.validation||'—')}</p>${photoStrip(x)}
  <div class="row"><button class="small" onclick="genDoc('nc','${x.id}')">Fiche NC PDF</button>${x.statut!=='Clôturée'?`<button class="small alt" onclick="closeNC('${x.id}')">Clôturer</button>`:''}</div><br>${itemActions('nc',x.id)}`)).join(''):empty('Aucune non-conformité','Consignez chaque écart constaté : élément, gravité, risques, action corrective et vérification après reprise.','+ Nouvelle NC',"editItem('nc')"));
 }
 function closeNC(id){let x=DB.nc.find(v=>v.id===id);if(!x)return;x.statut='Clôturée';x.dateCloture=today();logHist('NC clôturée',x.numero+' '+x.element);save();render();notify('NC '+x.numero+' clôturée')}
@@ -338,7 +339,7 @@ function historique(){
  (list.length?list.map(h=>card(`<h3>${esc(h.titre)}</h3><p class="muted">${esc(h.date)} • ${esc(h.chantier||'')}</p><p>${esc(h.detail||'')}</p>${itemActions('historique',h.id)}`)).join(''):empty('Historique vide','Chaque ajout ou modification est consigné ici.','+ Ajouter une entrée',"editItem('historique')"));
 }
 function journalView(){
- $('#app').innerHTML=`<h2>Journal de chantier</h2>`+(DB.historique.length?DB.historique.slice().reverse().map(h=>card(`<h3>${esc(h.titre)}</h3><p class="muted">${esc(h.date)} • ${esc(h.chantier||'')}</p><p>${esc(h.detail||'')}</p>`)).join(''):empty('Journal vide','Les actions faites dans l\'application s\'y inscrivent automatiquement.','',''));
+ $('#app').innerHTML=`<h2>Journal de chantier</h2>`+(DB.historique.length?DB.historique.slice().reverse().map(h=>card(`<h3>${esc(h.titre)}</h3><p class="muted">${esc(h.date)} • ${esc(h.chantier||'')}</p><p>${esc(h.detail||'')}</p>${h.photo?`<img class="ph" src="${esc(h.photo)}">`:''}`)).join(''):empty('Journal vide','Les actions faites dans l\'application s\'y inscrivent automatiquement.','',''));
 }
 function logHist(titre,detail){DB.historique.push({id:uid(),date:today(),titre,detail,chantier:DB.settings.project||''})}
 /* ---- assistant ---- */
@@ -537,6 +538,64 @@ function quickAdd(){
  <button class="alt" onclick="dlg.close()">Fermer</button></div>`;
  dlg.showModal();
 }
+/* ---- prise de photo rapide (bouton appareil photo) ---- */
+let pendingShot=null;
+function capturePhoto(){
+ let inp=document.createElement('input');
+ inp.type='file';inp.accept='image/*';inp.setAttribute('capture','environment');
+ inp.style.display='none';document.body.appendChild(inp);
+ inp.onchange=()=>{let f=inp.files[0];try{inp.remove()}catch(e){}
+  if(!f)return;
+  shrink(f).then(d=>{pendingShot=d;shotDialog()}).catch(()=>notify('Image illisible.'))};
+ inp.click();
+}
+function shotDialog(){
+ dlg.innerHTML=`<h2>Photo prise</h2><img class="ph" src="${pendingShot}" style="max-height:200px;object-fit:cover">
+ <label>Où classer cette photo ?</label>
+ <select id="shotDest" onchange="shotTargets()">
+  <option value="reception">Réception technique</option>
+  <option value="nc">Non-conformité</option>
+  <option value="pv">PV de réception</option>
+  <option value="journal">Journal de chantier</option>
+  <option value="immeuble">Immeuble</option>
+  <option value="chantier">Chantier</option>
+  <option value="photo">Photos (classement complet)</option>
+ </select>
+ <div id="shotTargetWrap"></div>
+ <label>Description / observation</label><textarea id="shotDesc" rows="2" placeholder="Ex : ferraillage semelle S5, enrobage insuffisant côté droit"></textarea>
+ <div class="row"><button onclick="saveShot()">Enregistrer</button><button class="alt" onclick="dlg.close();pendingShot=null">Annuler</button></div>`;
+ dlg.showModal();shotTargets();
+}
+function shotTargets(){
+ let dest=$('#shotDest').value,w=$('#shotTargetWrap'),opts=[],lab='';
+ if(dest==='reception'||dest==='pv'){opts=DB.receptions.map(r=>[r.id,(r.date||'')+' • '+(r.type||'')+' — '+(r.immeuble||'')]);lab='Réception';}
+ else if(dest==='nc'){opts=DB.nc.filter(x=>x.statut!=='Clôturée').map(x=>[x.id,(x.numero||'NC')+' — '+(x.element||x.description||'')]);lab='Non-conformité';}
+ else if(dest==='immeuble'){opts=DB.immeubles.map(x=>[x.id,(x.numero||'')+' — '+(x.phase||'')]);lab='Immeuble';}
+ else if(dest==='chantier'){opts=DB.chantiers.map(c=>[c.id,c.nom]);lab='Chantier';}
+ if(dest==='photo'){w.innerHTML='<p class="muted">La photo ira dans Photos ; vous pourrez compléter immeuble, étage et élément depuis l\'écran Photos.</p>';return}
+ if(dest==='journal'){w.innerHTML='<p class="muted">La photo sera ajoutée au journal de chantier avec votre description.</p>';return}
+ if(!opts.length){w.innerHTML=`<p class="muted">Aucun enregistrement pour l'instant.</p><div class="row"><button class="alt" onclick="dlg.close();editItem('${dest==='nc'?'nc':dest==='immeuble'?'immeubles':dest==='chantier'?'chantiers':'receptions'}')">+ Créer</button></div>`;return}
+ w.innerHTML=`<label>${lab}</label><select id="shotTarget">${opts.map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('')}</select>`;
+}
+function addRecordPhoto(rec,d){
+ rec.photos=Array.isArray(rec.photos)?rec.photos:[];
+ if(rec.photo&&!rec.photos.length)rec.photos.push(rec.photo);
+ rec.photos.push(d);rec.photo=rec.photos[0];
+}
+function saveShot(){
+ if(!pendingShot)return;
+ let dest=$('#shotDest').value,desc=(($('#shotDesc')||{}).value||'').trim(),tgt=$('#shotTarget')?$('#shotTarget').value:'',d=pendingShot;
+ if(dest==='photo'){DB.photos.push({id:uid(),data:d,date:new Date().toISOString(),chantier:DB.settings.project||'',description:desc,destination:'Chantier',categorie:'',tag:'',immeuble:'',etage:'',element:'',ref:''});logHist('Photo ajoutée',desc||'Photo chantier');}
+ else if(dest==='journal'){DB.historique.push({id:uid(),date:today(),titre:desc||'Photo chantier',detail:desc,chantier:DB.settings.project||'',photo:d});}
+ else if(dest==='reception'||dest==='pv'){let r=DB.receptions.find(x=>x.id===tgt);if(!r)return notify('Choisissez une réception.');addRecordPhoto(r,d);if(desc&&!(r.observations||'').includes(desc))r.observations=(r.observations?r.observations+' — ':'')+desc;logHist(dest==='pv'?'Photo PV':'Photo réception',(r.type||'')+' '+(r.immeuble||''));}
+ else if(dest==='nc'){let x=DB.nc.find(v=>v.id===tgt);if(!x)return notify('Choisissez une non-conformité.');addRecordPhoto(x,d);if(desc&&!(x.description||'').includes(desc))x.description=(x.description?x.description+' — ':'')+desc;logHist('Photo NC',(x.numero||'')+' '+(x.element||''));}
+ else if(dest==='immeuble'){let x=DB.immeubles.find(v=>v.id===tgt);if(!x)return notify('Choisissez un immeuble.');addRecordPhoto(x,d);if(desc&&!(x.obs||'').includes(desc))x.obs=(x.obs?x.obs+' — ':'')+desc;logHist('Photo immeuble',x.numero||'');}
+ else if(dest==='chantier'){let c=DB.chantiers.find(v=>v.id===tgt);if(!c)return notify('Choisissez un chantier.');addRecordPhoto(c,d);logHist('Photo chantier',c.nom||'');}
+ pendingShot=null;
+ if(save()){dlg.close();notify('Photo enregistrée');render()}
+}
+function photosOf(x){let a=Array.isArray(x.photos)?x.photos.slice():[];if(!a.length&&x.photo)a=[x.photo];return a}
+function photoStrip(x){let a=photosOf(x);return a.length?`<div class="pstrip">${a.map(p=>`<img src="${esc(p)}">`).join('')}</div>`:''}
 /* ---- photos ---- */
 function shrink(file,maxPx=1280,q=.75){
  return new Promise((res,rej)=>{
