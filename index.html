@@ -1,0 +1,771 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXT ÉTUDES – Assistant Chantier</title>
+<meta name="theme-color" content="#0a2f5e"><meta name="description" content="Assistant chantier NEXT ÉTUDES : réceptions techniques, non-conformités, documents, photos et rapports. Fonctionne hors connexion.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NEXT ÉTUDES">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="logo.png">
+<style>
+:root{--navy:#061a38;--blue:#0a2f5e;--sky:#1b7fd4;--cyan:#38bdf8;--bg:#eef3f9;--ink:#10233d;--mut:#64748f;--line:#dbe6f3;--r:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,Roboto,Arial;background:radial-gradient(900px 420px at 85% -80px,#cfe8ff,transparent 60%),linear-gradient(180deg,#f4f8fd,#e8eff7);color:var(--ink);padding-bottom:104px}
+header{margin:12px 12px 0;border-radius:26px;background:linear-gradient(135deg,#04122b,#0a2f5e 55%,#1476c6);color:#fff;padding:14px;display:block;position:relative;box-shadow:0 18px 40px #0a2f5e45;overflow:hidden}
+.hrow{display:flex;gap:10px;align-items:center;width:100%;position:relative;z-index:1}.htxt{min-width:0;flex:1}
+header:after{content:"";position:absolute;right:-45px;top:-70px;width:190px;height:190px;border-radius:50%;background:#38bdf833;border:28px solid #ffffff14}
+header img{width:46px;height:46px;flex:none;object-fit:contain;background:#fff;border-radius:17px;padding:4px;box-shadow:0 10px 24px #0005;z-index:1}
+header h1{font-size:17px;letter-spacing:.3px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header small{display:block;color:#c7def7;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill{display:block;margin-top:11px;background:#ffffff22;border:1px solid #ffffff33;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
+main{padding:18px 14px;max-width:960px;margin:auto;animation:up .35s ease}@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}.card{background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid #e2ecf7;border-radius:var(--r);padding:17px;box-shadow:0 10px 28px #0a2f5e12;margin-bottom:13px;transition:.2s}.card:active{transform:scale(.992)}
+.stat{font-size:31px;font-weight:900;color:var(--blue);letter-spacing:-.5px}.ico{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#e0f0ff,#f2f8ff);color:var(--sky);margin-bottom:10px}.ico svg{width:24px;height:24px}
+h2{color:var(--blue);margin:4px 0 14px;font-size:24px;letter-spacing:-.4px}h3{margin:6px 0 9px;font-size:17px}.muted{color:var(--mut);font-size:13px;line-height:1.5}.badge{display:inline-flex;align-items:center;background:#e3edf9;color:var(--blue);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin:2px}.badge.red{background:#ffe1e1;color:#9b1c1c}.badge.green{background:#dcf5e5;color:#116b3a}.badge.orange{background:#fff0d6;color:#8a5a00}
+button,.btn{background:linear-gradient(135deg,var(--blue),#1476c6);color:#fff;border:0;border-radius:15px;padding:12px 16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none;box-shadow:0 8px 18px #0a2f5e2e;transition:.18s;font-family:inherit;font-size:15px}button:active,.btn:active{transform:scale(.97)}button.alt{background:#e8f1fb;color:var(--blue);box-shadow:none}button.danger{background:linear-gradient(135deg,#b42318,#dc2626)}button.small{padding:8px 11px;font-size:13px;border-radius:11px}button:disabled{opacity:.45}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:15px;margin:6px 0 12px;font:inherit;background:#fbfdff;outline:none;transition:.2s}input:focus,select:focus,textarea:focus{border-color:var(--sky);box-shadow:0 0 0 4px #1b7fd422;background:#fff}label{font-size:13px;font-weight:800;color:#40566f}
+input.bad,select.bad,textarea.bad{border-color:#dc2626;box-shadow:0 0 0 4px #dc262622}
+nav{position:fixed;bottom:12px;left:12px;right:12px;background:#fffffff2;backdrop-filter:blur(16px);display:flex;overflow-x:auto;border:1px solid #dbe6f3;border-radius:24px;box-shadow:0 18px 42px #0a2f5e35;z-index:30;padding:6px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{background:transparent;color:#5b6f89;border-radius:16px;flex:1;min-width:0;padding:7px 1px 6px;font-size:8.6px;letter-spacing:-.2px;overflow:hidden;box-shadow:none;display:flex;flex-direction:column;gap:3px;font-weight:700}nav button svg{width:22px;height:22px;flex:none}nav button .nl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}nav button.on{color:#fff;background:linear-gradient(135deg,var(--blue),#1476c6);box-shadow:0 10px 20px #0a2f5e40}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.sp{flex:1}.bar{height:11px;background:#e3edf9;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s}
+dialog{border:0;border-radius:26px;width:min(94vw,660px);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 30px 80px #0006}dialog::backdrop{background:#04122baa;backdrop-filter:blur(4px)}
+img.ph{max-width:100%;border-radius:17px;margin-top:9px;border:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,#071f42,#1476c6);color:#fff;border:0}.hero h3,.hero .muted{color:#fff}.hero .muted{opacity:.82}.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:11px}.quick button{min-height:70px;flex-direction:column;border-radius:20px}
+.modrow{display:flex;gap:12px;align-items:center;cursor:pointer;padding:2px 0}.modrow:active{opacity:.7}.empty{text-align:center;padding:26px 16px;color:var(--mut)}.empty b{display:block;color:var(--blue);font-size:16px;margin-bottom:6px}
+.topbtns{margin-left:auto;display:flex;gap:7px;z-index:2;flex:none}.topbtns button{padding:0;width:37px;height:37px;border-radius:12px;font-size:17px;flex:none}
+.phofield{margin-bottom:6px}.phofield .row{margin-top:4px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;pointer-events:none;background:#0a2f5e;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 14px 34px #0a2f5e55;z-index:60;max-width:88vw;text-align:center}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.gallery img{width:100%;height:150px;object-fit:cover;border-radius:16px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.compare img{width:100%;border-radius:16px}
+.storbar{height:9px;background:#e3edf9;border-radius:99px;overflow:hidden;margin:8px 0}
+.storbar i{display:block;height:100%;background:linear-gradient(90deg,#1476c6,#38bdf8)}
+.storbar.hi i{background:linear-gradient(90deg,#dc2626,#f59e0b)}
+body.dark{background:linear-gradient(180deg,#050d1d,#0a1830);color:#e8f1fc}body.dark .card{background:linear-gradient(180deg,#10233d,#0c1c33);border-color:#23405f;color:#e8f1fc;box-shadow:none}
+body.dark h2,body.dark h3,body.dark .stat{color:#9fd0ff}body.dark .muted{color:#a9bed6}body.dark input,body.dark select,body.dark textarea{background:#0a1830;color:#fff;border-color:#2a4a6e}
+body.dark nav{background:#0c1c33f2;border-color:#23405f}body.dark nav button{color:#a9bed6}body.dark dialog{background:#0c1c33;color:#fff}
+body.dark button.alt{background:#1b3555;color:#cfe8ff}body.dark .empty{color:#a9bed6}body.dark .storbar{background:#1b3555}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}header h1{font-size:18px}header{padding:14px;gap:10px}main{padding:15px 11px}.card{padding:15px}h2{font-size:22px}.topbtns button{width:38px;height:38px;font-size:17px}}
+</style></head><body>
+<header><div class="hrow"><img src="logo.png" alt="NEXT ÉTUDES"><div class="htxt"><h1>NEXT ÉTUDES</h1><small>Assistant Chantier</small></div>
+<div class="topbtns"><button class="alt" onclick="quickAdd()" aria-label="Ajouter" title="Ajouter">+</button><button class="alt" onclick="go('recherche')" aria-label="Recherche globale" title="Recherche">⌕</button><button class="alt" onclick="go('parametres')" aria-label="Paramètres" title="Paramètres">⚙</button></div></div>
+<span class="pill" id="hpill">● MANZAH BOUSKOURA</span></header>
+<main id="app"></main>
+<nav id="nav"></nav><dialog id="dlg"></dialog>
+<script>
+/* ===== NEXT ÉTUDES – Assistant Chantier v3.1 ===== */
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=(d=new Date())=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const VERSION='3.1';
+const PHASES=["Fondations","Semelles","Longrines","Remblai sous dallage","Dallage","Poteaux","Voiles","Plancher haut RDC","1er étage","2ème étage","3ème étage","4ème étage","Terrasse"];
+const RECEPT=["Fonds de fouille","Béton de propreté","Coffrage et ferraillage des fondations","Longrines","Dallage","Poteaux et voiles","Coffrage et ferraillage des planchers","Avant coulage du béton","Topographique"];
+const CATS=["Plans d'architecture","Plans de structure et béton armé","Plans de coffrage","Plans de ferraillage","Plans de masse","CPS","Notes de calcul","Rapports de chantier","Rapports qualité","PV de réception","Fiches de non-conformité","Fiches techniques","Modes opératoires","Photos","Correspondances","Autres documents"];
+const GRAVITE=["Majeure","Modérée","À évaluer"];
+const COLLS=['chantiers','immeubles','receptions','nc','docs','taches','notes','historique','photos','memoire','dossiers','carnet','agenda','checklists','corbeille'];
+let seed={chantiers:[{id:'manzah',nom:'MANZAH BOUSKOURA',maitre:'Mohammed Bouzoubaa',entreprise:'BECOM',bet:'NEXT ÉTUDES',architecte:'',adresse:'Bouskoura, Casablanca',debut:'',infos:'17 immeubles R+4. Métrés préchargés IMM 10, 11, 12, 16 et 17 : béton total 820,42 m³, acier semelles+poteaux+longrines 69,50 T.',photo:'',archive:false}],
+immeubles:[10,11,12,16,17].map((n,i)=>({id:'imm'+n,chantier:'MANZAH BOUSKOURA',numero:'IMM '+n,phase:'Fondations',avancement:10,obs:[['Béton semelles 101,33 m³ • longrines 15,14 m³ • dallage 56,28 m³','Béton semelles 99,39 m³ • longrines 17,83 m³ • dallage 53,89 m³','Béton semelles 90,67 m³ • longrines 15,67 m³ • dallage 47,22 m³','Béton semelles 90,18 m³ • longrines 14,28 m³ • dallage 46,22 m³','Béton semelles 99,96 m³ • longrines 19,37 m³ • dallage 52,98 m³'][i]],problemes:'',photo:'',maj:today()})),
+receptions:[],nc:[],docs:[],taches:[],notes:[],historique:[{id:uid(),date:today(),titre:'Métrés MANZAH BOUSKOURA préchargés',detail:'Béton 820,42 m³ (semelles 481,53 + longrines 82,29 + dallage 256,60). Acier 69,50 T (semelles 17,66 T + poteaux avec attentes 44,89 T recouvrement 60Ø + longrines 6,94 T).',chantier:'MANZAH BOUSKOURA'}]};
+
+/* ---- données : chargement, normalisation, sauvegarde ---- */
+function normalize(db){
+ if(!db||typeof db!=='object'||Array.isArray(db))throw new Error('format inconnu');
+ COLLS.forEach(c=>{if(!Array.isArray(db[c]))db[c]=[]});
+ db.settings=Object.assign({theme:'auto',project:(db.chantiers[0]&&db.chantiers[0].nom)||'',redacteur:'Kamal Moushi'},db.settings||{});
+ delete db.settings.lang;
+ db.backupMeta=Object.assign({lastAuto:'',lastManual:''},db.backupMeta||{});
+ db.chantiers.forEach(c=>{c.archive=(c.archive===true||c.archive==='true')});
+ return db;
+}
+let DB,lastSnapshot='';
+try{DB=normalize(JSON.parse(localStorage.getItem('nextEtudesDB'))||JSON.parse(JSON.stringify(seed)))}catch(e){DB=normalize(JSON.parse(JSON.stringify(seed)))}
+try{lastSnapshot=localStorage.getItem('nextEtudesDB')||JSON.stringify(DB)}catch(e){lastSnapshot=JSON.stringify(DB)}
+let view='dashboard',query='',dirty=false;
+function syncWidget(){
+ try{
+  let late=DB.taches.filter(t=>t.statut!=='Terminée'&&t.echeance&&t.echeance<today()).length,nc=DB.nc.filter(x=>x.statut!=='Clôturée').length;
+  let s=`Tâches du jour : ${DB.taches.filter(t=>t.echeance===today()&&t.statut!=='Terminée').length} • NC ouvertes : ${nc} • Réceptions : ${DB.receptions.filter(r=>r.date>=today()).length}`;
+  if(window.Android&&Android.syncSummary)Android.syncSummary(s,late?`Attention : ${late} tâche(s) en retard`:'Assistant chantier prêt');
+ }catch(e){}
+}
+function save(){
+ DB.backupMeta.lastAuto=new Date().toISOString();
+ let json;try{json=JSON.stringify(DB)}catch(e){notify('Sauvegarde impossible : données trop volumineuses.');return false}
+ try{
+  if(lastSnapshot&&lastSnapshot!==json)localStorage.setItem('nextEtudesUndo',lastSnapshot);
+  localStorage.setItem('nextEtudesDB',json);
+  lastSnapshot=json;dirty=false;
+ }catch(e){
+  dirty=true;
+  notify('Stockage plein : la dernière modification n\'a pas pu être enregistrée.');
+  storageDialog();
+  return false;
+ }
+ syncWidget();return true;
+}
+function storageUsed(){let t=0;try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);t+=(localStorage.getItem(k)||'').length+k.length}}catch(e){}return t}
+function storageDialog(){
+ let used=Math.round(storageUsed()/1024);
+ dlg.innerHTML=`<h2>Stockage du téléphone plein</h2>
+ <p>L'application garde tout sur ce téléphone et la place disponible est presque épuisée (${used} Ko utilisés). Les photos et les documents intégrés prennent le plus de place.</p>
+ <p class="muted">Que faire : exportez d'abord une sauvegarde, puis supprimez des photos ou des documents déjà classés.</p>
+ <div class="row"><button onclick="dlg.close();manualBackup()">Exporter la sauvegarde</button><button class="alt" onclick="dlg.close();go('photos')">Gérer les photos</button><button class="alt" onclick="dlg.close()">Fermer</button></div>`;
+ dlg.showModal();
+}
+function notify(msg){
+ let t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);
+ setTimeout(()=>{t.style.transition='opacity .4s';t.style.opacity='0';setTimeout(()=>t.remove(),420)},2200);
+}
+
+/* ---- icônes ---- */
+const IC={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>',crane:'<path d="M4 21h16M6 21V4h13M6 8h10M16 4v6M13 10h6v4h-6zM9 21v-6h4v6"/>',building:'<path d="M5 21V4h10v17M15 10h4v11M3 21h18M8 8h2m3 0h2M8 12h2m3 0h2M8 16h2m3 0h2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 6-7"/>',shield:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="m9 12 2 2 4-5"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',task:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="m8.5 13 2 2 4-5M8 8h8"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',cal:'<rect x="4" y="6" width="16" height="15" rx="2"/><path d="M4 11h16M8 3v5m8-5v5"/>',doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 13h5m-5 4h5"/>',warn:'<path d="M12 4 2.5 20h19z"/><path d="M12 10v5m0 3v.5"/>',pin:'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'};
+const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]||IC.grid}</svg>`;
+const NAV=[['dashboard','home','Accueil'],['immeubles','building','Immeubles'],['receptions','check','Réceptions'],['nc','shield','Qualité'],['docs','folder','Documents'],['plus','grid','Plus']];
+
+/* ---- navigation ---- */
+let navHash=false;
+function go(v,noHist){
+ if(dlg.open)dlg.close();
+ view=v;query='';
+ try{if(!noHist&&location.hash!=='#/'+v){navHash=true;location.hash='#/'+v}}catch(e){}
+ render();scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>{
+ if(navHash){navHash=false;return}
+ if(dlg.open){dlg.close();try{location.hash='#/'+view}catch(e){}return}
+ let v=(location.hash||'').replace('#/','')||'dashboard';
+ view=v;query='';render();
+});
+function card(x){return `<div class="card">${x}</div>`}
+function empty(title,text,btnLabel,btnJs){
+ return card(`<div class="empty"><b>${esc(title)}</b><span>${esc(text||'')}</span>${btnLabel?`<div class="row" style="justify-content:center;margin-top:14px"><button onclick="${btnJs}">${esc(btnLabel)}</button></div>`:''}</div>`);
+}
+function render(){
+ applyTheme();
+ let p=(DB.settings&&DB.settings.project)||'';
+ let pill=$('#hpill');if(pill)pill.textContent='● '+p;
+ $('#nav').innerHTML=NAV.map(n=>`<button class="${view===n[0]?'on':''}" onclick="go('${n[0]}')">${icon(n[1])}<span class="nl">${esc(n[2])}</span></button>`).join('');
+ ({dashboard,chantiers,immeubles,receptions,nc,docs,taches,plus,assistant,rapports,historique,calendrier,
+   photos:photosView,memoire:memoireView,carnet:carnetView,agenda:agendaView,corbeille:corbeilleView,
+   recherche:rechercheView,parametres:parametresView,checklists:checklistsView,journal:journalView}[view]||dashboard)();
+ if(dirty){$('#app').insertAdjacentHTML('afterbegin',card(`<p class="badge red">Modifications non enregistrées — stockage plein</p>`))}
+ syncWidget();
+}
+
+/* ---- tableau de bord ---- */
+function dashboard(){
+ let td=DB.taches.filter(t=>t.echeance===today()&&t.statut!=='Terminée'),
+ late=DB.taches.filter(t=>t.echeance&&t.echeance<today()&&t.statut!=='Terminée'),
+ rec=DB.receptions.filter(r=>r.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)),
+ nco=DB.nc.filter(x=>x.statut!=='Clôturée'),ncc=DB.nc.filter(x=>x.statut==='Clôturée'),
+ avg=DB.immeubles.length?Math.round(DB.immeubles.reduce((a,x)=>a+(+x.avancement||0),0)/DB.immeubles.length):0;
+ $('#app').innerHTML=`<h2>Tableau de bord</h2><div class="grid">
+ ${[['Tâches du jour',td.length,'task'],['En retard',late.length,'warn'],['Réceptions à venir',rec.length,'check'],['NC ouvertes',nco.length,'shield'],['NC clôturées',ncc.length,'check'],['Avancement moyen',avg+' %','building']].map(x=>card(`<div class="ico">${icon(x[2])}</div><div class="stat">${x[1]}</div><div class="muted">${esc(x[0])}</div>`)).join('')}</div>
+ ${card(`<h3>Avancement global</h3><div class="bar"><i style="width:${Math.min(100,avg)}%"></i></div><p class="muted">${DB.chantiers.filter(c=>!c.archive).length} chantier(s) actif(s) • ${DB.immeubles.length} immeuble(s) suivi(s) • Projet : ${esc(DB.settings.project||'')}</p>`)}
+ ${card(`<h3>Prochaines réceptions</h3>${rec.length?rec.slice(0,5).map(r=>`<p><b>${esc(r.type)}</b> — ${esc(r.immeuble)}<br><span class="muted">${esc(r.date)} • ${esc(r.resultat)}</span></p>`).join(''):'<p class="muted">Aucune réception programmée.</p>'}`)}
+ ${card(`<h3>À ne pas oublier</h3>${DB.notes.filter(n=>!n.fait).slice(0,5).map(n=>`<p>${esc(n.texte)} <span class="muted">${esc(n.date||'')}</span></p>`).join('')||'<p class="muted">Rien pour le moment.</p>'}`)}
+ ${card(`<h3>Derniers documents</h3>${DB.docs.slice(-5).reverse().map(d=>`<p><b>${esc(d.nom)}</b><br><span class="muted">${esc(d.categorie)} • ${esc(d.chantier)}</span></p>`).join('')||'<p class="muted">Aucun document importé.</p>'}`)}
+ ${dashExtra()}
+ <div class="row"><button onclick="editItem('taches')">+ Tâche</button><button class="alt" onclick="editItem('notes')">+ Note rapide</button><button class="alt" onclick="docImportDialog()">+ Document</button></div>`;
+}
+function dashExtra(){
+ let ev=DB.agenda.filter(a=>!a.fait).sort((a,b)=>(a.date+(a.heure||'')).localeCompare(b.date+(b.heure||''))).slice(0,5);
+ let late=DB.taches.filter(t=>t.statut!=='Terminée'&&t.echeance&&t.echeance<today()).length;
+ return card(`<h3>Agenda / Échéances</h3>${ev.map(a=>`<p><b>${esc(a.date)} ${esc(a.heure||'')}</b> — ${esc(a.titre)} <span class="badge">${esc(a.type||'Rappel')}</span></p>`).join('')||'<p class="muted">Aucun rappel programmé.</p>'}
+ <p class="muted">Photos : ${DB.photos.length} • MA MÉMOIRE : ${DB.memoire.length} • Carnet : ${DB.carnet.length} • Tâches en retard : ${late}</p>
+ <div class="row"><button onclick="go('agenda')">Agenda</button><button class="alt" onclick="go('photos')">Photos</button><button class="alt" onclick="go('taches')">Tâches</button></div>`);
+}
+
+/* ---- listes génériques ---- */
+function searchBox(ph,key){
+ let v=key?window['_f_'+key]||'':'';
+ return `<input placeholder="Rechercher : ${esc(ph)}" data-sk="${key||'q'}" value="${esc(v)}" oninput="setFilter(this)">`;
+}
+function setFilter(el){
+ let k=el.dataset.sk||'q',v=el.value,pos=el.selectionStart;
+ if(k==='q')query=v;else window['_f_'+k]=v;
+ render();
+ let n=document.querySelector(`main input[data-sk="${k}"]`);
+ if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}
+}
+function listHead(title,coll,extra){
+ return `<div class="row"><h2 class="sp">${esc(title)}</h2>${extra||''}<button onclick="editItem('${coll}')">+ Ajouter</button></div>${searchBox('Rechercher…','q')}`;
+}
+function match(x,k){
+ let q=k!==undefined?(window['_f_'+k]||''):query;
+ return !q||JSON.stringify(x).toLowerCase().includes(q.toLowerCase());
+}
+function itemActions(coll,id){
+ return `<div class="row"><button class="small alt" onclick="editItem('${coll}','${id}')">Modifier</button><button class="small danger" onclick="delItem('${coll}','${id}')">Supprimer</button></div>`;
+}
+function badgeFor(txt){return txt?`<span class="badge">${esc(txt)}</span>`:''}
+
+/* ---- chantiers ---- */
+function chantiers(){
+ let list=DB.chantiers.filter(x=>match(x));
+ $('#app').innerHTML=listHead('Chantiers','chantiers')+
+ (list.length?list.map(c=>card(`<h3>${esc(c.nom)} ${c.archive?'<span class="badge orange">Archivé</span>':''}</h3>
+ <p class="muted">Maître d'ouvrage : ${esc(c.maitre||'—')} • Entreprise : ${esc(c.entreprise||'—')}<br>BET : ${esc(c.bet||'—')} • Architecte : ${esc(c.architecte||'—')}<br>${esc(c.adresse||'')} ${c.debut?'• Début '+esc(c.debut):''}</p><p>${esc(c.infos||'')}</p>${c.photo?`<img class="ph" src="${esc(c.photo)}">`:''}${itemActions('chantiers',c.id)}`)).join(''):empty('Aucun chantier','Créez le chantier que vous suivez pour y rattacher les immeubles et les réceptions.','+ Ajouter un chantier',"editItem('chantiers')"));
+}
+/* ---- immeubles ---- */
+function immeubles(){
+ let list=DB.immeubles.filter(x=>match(x)).sort((a,b)=>String(a.numero).localeCompare(String(b.numero),'fr',{numeric:true}));
+ $('#app').innerHTML=listHead('Immeubles & avancement','immeubles')+
+ (list.length?list.map(x=>card(`<div class="row"><h3 class="sp">${esc(x.numero)}</h3><span class="badge">${esc(x.phase)}</span><b>${x.avancement||0} %</b></div>
+ <div class="bar"><i style="width:${Math.min(100,+x.avancement||0)}%"></i></div><p class="muted">${esc(x.chantier)} • Mise à jour ${esc(x.maj||'')}</p><p>${esc(x.obs||'')}</p>${x.problemes?`<p><span class="badge red">Problème</span> ${esc(x.problemes)}</p>`:''}${x.photo?`<img class="ph" src="${esc(x.photo)}">`:''}${itemActions('immeubles',x.id)}`)).join(''):empty('Aucun immeuble','Ajoutez les immeubles du chantier pour suivre leur phase et leur avancement.','+ Ajouter un immeuble',"editItem('immeubles')"));
+}
+/* ---- réceptions ---- */
+function receptions(){
+ let list=DB.receptions.filter(x=>match(x)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ $('#app').innerHTML=`<div class="row"><h2 class="sp">Réceptions techniques</h2><button class="alt" onclick="go('calendrier')">Calendrier</button><button onclick="editItem('receptions')">+ Ajouter</button></div>${searchBox('Type, immeuble, observation…','q')}`+
+ (list.length?list.map(r=>{let d28=r.coulage?new Date(new Date(r.coulage).getTime()+28*864e5).toISOString().slice(0,10):'';
+ return card(`<h3>${esc(r.type)}</h3><p class="muted">${esc(r.chantier)} • ${esc(r.immeuble)} • ${esc(r.date)}</p>
+ <span class="badge ${r.resultat==='Conforme'?'green':r.resultat==='Non conforme'?'red':'orange'}">${esc(r.resultat)}</span>
+ <p>${esc(r.observations||'')}</p>${r.reserves?`<p><span class="badge orange">Réserves</span> ${esc(r.reserves)}</p>`:''}<p class="muted">Recommandations : ${esc(r.recommandations||'—')}<br>Responsable : ${esc(r.responsable||'—')} • PV : ${esc(r.pv||'—')}${r.coulage?`<br>Coulage : ${esc(r.coulage)} • Contrôle 28 jours : <b>${d28}</b>`:''}</p>${r.photo?`<img class="ph" src="${esc(r.photo)}">`:''}
+ <div class="row"><button class="small" onclick="genDoc('pv','${r.id}')">PV PDF</button><button class="small alt" onclick="genDoc('pv','${r.id}','doc')">Word</button></div><br>${itemActions('receptions',r.id)}`)}).join(''):empty('Aucune réception enregistrée','Enregistrez chaque réception technique : type, immeuble, résultat, observations et photos.','+ Nouvelle réception',"editItem('receptions')"));
+}
+function calendrier(){
+ let ev=[];
+ DB.receptions.forEach(r=>{if(r.date)ev.push([r.date,'Réception',r.type+' — '+r.immeuble]);if(r.coulage){ev.push([r.coulage,'Coulage',r.immeuble]);ev.push([new Date(new Date(r.coulage).getTime()+28*864e5).toISOString().slice(0,10),'Béton 28 jours',r.immeuble])}});
+ DB.taches.filter(t=>t.echeance).forEach(t=>ev.push([t.echeance,'Tâche',t.titre]));
+ DB.agenda.filter(a=>a.date).forEach(a=>ev.push([a.date,a.type||'Rappel',a.titre]));
+ ev.sort((a,b)=>String(a[0]).localeCompare(String(b[0])));
+ let fut=ev.filter(e=>e[0]>=today()),pas=ev.filter(e=>e[0]<today()).reverse();
+ const blk=(t,arr)=>card(`<h3>${t}</h3>${arr.length?arr.slice(0,40).map(e=>`<p><b>${esc(e[0])}</b> <span class="badge">${esc(e[1])}</span><br><span class="muted">${esc(e[2])}</span></p>`).join(''):'<p class="muted">Rien.</p>'}`);
+ $('#app').innerHTML=`<div class="row"><h2 class="sp">Calendrier</h2><button class="alt" onclick="go('receptions')">Réceptions</button></div>`+
+ (ev.length?blk('À venir',fut)+blk('Passé',pas):empty('Aucune échéance','Les réceptions, coulages, contrôles à 28 jours et tâches apparaîtront ici.','+ Nouvelle réception',"editItem('receptions')"));
+}
+/* ---- non-conformités ---- */
+function nc(){
+ let list=DB.nc.filter(x=>match(x)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ $('#app').innerHTML=listHead('Non-conformités','nc')+
+ (list.length?list.map(x=>card(`<h3>${esc(x.numero||'NC')} — ${esc(x.element||'')}</h3>
+ <p class="muted">${esc(x.chantier)} • ${esc(x.immeuble)} • ${esc(x.date||'')}</p><span class="badge ${x.statut==='Clôturée'?'green':'red'}">${esc(x.statut)}</span>${badgeFor(x.gravite)}
+ <p>${esc(x.description||'')}</p>${x.risques?`<p class="muted"><b>Risques :</b> ${esc(x.risques)}</p>`:''}<p class="muted">Action corrective : ${esc(x.action||'—')}<br>Mode opératoire : ${esc(x.mode||'—')}<br>Vérification après reprise : ${esc(x.verif||'—')}<br>Validation BET : ${esc(x.validation||'—')}</p>${x.photo?`<img class="ph" src="${esc(x.photo)}">`:''}
+ <div class="row"><button class="small" onclick="genDoc('nc','${x.id}')">Fiche NC PDF</button>${x.statut!=='Clôturée'?`<button class="small alt" onclick="closeNC('${x.id}')">Clôturer</button>`:''}</div><br>${itemActions('nc',x.id)}`)).join(''):empty('Aucune non-conformité','Consignez chaque écart constaté : élément, gravité, risques, action corrective et vérification après reprise.','+ Nouvelle NC',"editItem('nc')"));
+}
+function closeNC(id){let x=DB.nc.find(v=>v.id===id);if(!x)return;x.statut='Clôturée';x.dateCloture=today();logHist('NC clôturée',x.numero+' '+x.element);save();render();notify('NC '+x.numero+' clôturée')}
+/* ---- documents ---- */
+function docs(){
+ let list=DB.docs.filter(d=>match(d)).slice().reverse();
+ $('#app').innerHTML=`<div class="row"><h2 class="sp">Documents</h2><button class="alt" onclick="docImportDialog()">+ Importer</button></div>
+ ${searchBox('Nom, chantier, immeuble, catégorie…','q')}
+ <p class="muted">${DB.docs.length} document(s) — plans, CPS, notes de calcul, PV, fiches techniques.</p>`+
+ (list.length?list.map(d=>card(`<h3>${d.favori?'★ ':''}${esc(d.nom)}</h3>
+ <p class="muted">${esc(d.categorie)} • ${esc(d.chantier)} • ${esc(d.date)}<br>${esc(d.motscles||'')} • ${esc(d.statut||'À consulter')} • Version ${esc(d.version||'1')}</p><p>${esc(d.commentaire||'')}</p>
+ ${d.data&&String(d.type||'').startsWith('image/')?`<img class="ph" src="${esc(d.data)}">`:''}
+ <div class="row">${d.data?`<button class="small" onclick="openStored('${d.id}')">Ouvrir / enregistrer</button>`:'<span class="muted">Fichier non intégré</span>'}
+ <button class="small alt" onclick="toggleFav('${d.id}')">${d.favori?'Retirer favori':'★ Favori'}</button></div><br>${itemActions('docs',d.id)}`)).join(''):empty('Aucun document','Importez un plan, un CPS ou un PV. Les fichiers restent sur ce téléphone, sans connexion.','+ Importer un document','docImportDialog()'));
+}
+function docImportDialog(){
+ dlg.innerHTML=`<h2>Importer un document</h2><form onsubmit="return submitDocImport(event)">
+ <label>Fichier (PDF, Word, Excel, image)</label>
+ <label class="btn" style="width:100%">Choisir un fichier<input type="file" id="fileIn" hidden onchange="docPicked(this)"></label>
+ <p class="muted" id="docPickedName">Aucun fichier choisi.</p>
+ <label>Catégorie</label><select name="categorie">${CATS.map(c=>`<option>${c}</option>`).join('')}</select>
+ <label>Chantier</label><input name="chantier" value="${esc(DB.settings.project||'')}">
+ <label>Immeuble / mots-clés</label><input name="motscles" placeholder="IMM 10, ferraillage…">
+ <label>Commentaire</label><textarea name="commentaire" rows="2"></textarea>
+ <div class="row"><button>Importer</button><button type="button" class="alt" onclick="dlg.close()">Annuler</button></div></form>`;
+ dlg.showModal();
+}
+let pendingDoc=null;
+function docPicked(inp){
+ pendingDoc=inp.files[0]||null;
+ $('#docPickedName').textContent=pendingDoc?pendingDoc.name+' ('+Math.round(pendingDoc.size/1024)+' Ko)':'Aucun fichier choisi.';
+}
+function submitDocImport(e){
+ e.preventDefault();
+ if(!pendingDoc){notify('Choisissez d\'abord un fichier.');return false}
+ let fd=new FormData(e.target),f=pendingDoc,r=new FileReader();
+ r.onload=()=>{
+  let keep=f.size<3500000;
+  DB.docs.push({id:uid(),nom:f.name,type:f.type||'application/octet-stream',taille:f.size,categorie:fd.get('categorie'),chantier:fd.get('chantier'),motscles:fd.get('motscles'),commentaire:fd.get('commentaire'),statut:'À consulter',version:'1',favori:false,date:today(),data:keep?r.result:''});
+  if(!keep)notify('Fichier volumineux : fiche créée sans copie intégrée.');
+  logHist('Document ajouté',f.name);pendingDoc=null;
+  if(save()){dlg.close();go('docs');notify('Document importé')}
+ };
+ r.readAsDataURL(f);return false;
+}
+function toggleFav(id){let d=DB.docs.find(x=>x.id===id);if(!d)return;d.favori=!d.favori;save();render()}
+function openStored(id){
+ let d=DB.docs.find(x=>x.id===id)||DB.memoire.find(x=>x.id===id);if(!d||!d.data)return notify('Fichier non intégré : gardez l\'original sur le téléphone.');
+ let name=d.nom||d.titre||'document';
+ if(window.Android&&Android.saveBytes){
+  try{
+   let m=String(d.data).match(/^data:([^;,]+)[^,]*,(.*)$/);
+   if(!m)throw new Error('format');
+   Android.saveBytes(name,m[1]||'application/octet-stream',base64ToBytes(m[2]));
+   return;
+  }catch(e){}
+ }
+ if(window.Android){notify('Enregistrement direct indisponible ici — exportez la sauvegarde pour récupérer ce fichier.');return}
+ let a=document.createElement('a');a.href=d.data;a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function base64ToBytes(b64){
+ let bin=atob(b64),arr=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+ return arr;
+}
+/* ---- tâches & notes ---- */
+function taches(){
+ let notes=DB.notes.filter(n=>match(n)),list=DB.taches.filter(t=>match(t)).sort((a,b)=>String(a.echeance||'9999').localeCompare(String(b.echeance||'9999')));
+ $('#app').innerHTML=`<div class="row"><h2 class="sp">Tâches & notes</h2><button class="alt" onclick="editItem('notes')">+ Note</button><button onclick="editItem('taches')">+ Tâche</button></div>${searchBox('Tâche, note, immeuble…','q')}
+ <h3>À ne pas oublier</h3>`+(notes.length?notes.map(n=>card(`<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" style="width:auto;margin-top:3px" ${n.fait?'checked':''} onchange="toggleNote('${n.id}')"> <span style="font-weight:600;color:var(--ink)">${esc(n.texte)}</span></label><p class="muted">${esc(n.date||'')}</p>${itemActions('notes',n.id)}`)).join(''):`<p class="muted">Aucune note.</p>`)+
+ `<h3>Tâches</h3>`+(list.length?list.map(t=>{let late=t.statut!=='Terminée'&&t.echeance&&t.echeance<today();
+ return card(`<h3>${esc(t.titre)}</h3><p>${esc(t.description||'')}</p><p class="muted">${esc(t.chantier||'')} • Échéance ${esc(t.echeance||'—')}${late?' • <b style="color:#9b1c1c">en retard</b>':''}</p>
+ <span class="badge ${t.priorite==='Urgente'?'red':'orange'}">${esc(t.priorite)}</span><span class="badge ${t.statut==='Terminée'?'green':''}">${esc(t.statut)}</span><br><br>
+ <div class="row"><button class="small alt" onclick="toggleTask('${t.id}')">${t.statut==='Terminée'?'Rouvrir':'Marquer terminée'}</button></div>${itemActions('taches',t.id)}`)}).join(''):empty('Aucune tâche','Notez les contrôles à faire, les relances et les pièces à demander.','+ Nouvelle tâche',"editItem('taches')"));
+}
+function toggleNote(id){let n=DB.notes.find(x=>x.id===id);if(!n)return;n.fait=!n.fait;save();render()}
+function toggleTask(id){let t=DB.taches.find(x=>x.id===id);if(!t)return;t.statut=t.statut==='Terminée'?'À faire':'Terminée';save();render()}
+/* ---- plus ---- */
+function plus(){
+ const mods=[['receptions','check','Réceptions','Contrôles par immeuble et par type'],
+ ['nc','shield','Qualité / NC','Non-conformités, gravité, actions correctives'],
+ ['taches','task','Tâches & notes','Ce qui est à faire, les relances, les notes'],
+ ['photos','pin','Photos','Photos classées par immeuble, étage et élément'],
+ ['chantiers','crane','Chantiers','Fiches des projets suivis'],
+ ['memoire','folder','MA MÉMOIRE','Documents et notes personnelles à garder'],
+ ['agenda','cal','Agenda','Rappels datés : réceptions, coulages, relances'],
+ ['carnet','doc','Carnet Technique','Fiches techniques et observations de terrain'],
+ ['checklists','check','Checklists','Points de contrôle par type de réception'],
+ ['journal','task','Journal de chantier','Tout ce qui a été fait, décidé ou corrigé'],
+ ['recherche','spark','Recherche globale','Chercher dans tout : immeuble, photo, PV, note'],
+ ['corbeille','warn','Corbeille','Éléments supprimés, restaurables'],
+ ['assistant','spark','Assistant IA chantier','Reformulation et checklists'],
+ ['rapports','doc','Générer un document','Rapports, PV, fiche NC, réserves, compte rendu'],
+ ['historique','task','Historique','Interventions, décisions, problèmes et solutions'],
+ ['parametres','grid','Paramètres','Sauvegarde, stockage, apparence']];
+ $('#app').innerHTML=`<h2>Plus</h2>`+mods.map(m=>card(`<div class="modrow" onclick="go('${m[0]}')"><div class="ico" style="margin:0">${icon(m[1])}</div><div class="sp" style="min-width:0"><h3 style="margin:0;font-size:16px">${esc(m[2])}</h3><p class="muted" style="margin:2px 0 0">${esc(m[3])}</p></div><span style="color:#9db4cf;font-size:22px;font-weight:800">›</span></div>`)).join('');
+}
+/* ---- historique / journal ---- */
+function historique(){
+ let list=DB.historique.filter(h=>match(h)).slice().reverse();
+ $('#app').innerHTML=listHead('Mon historique chantier','historique')+
+ (list.length?list.map(h=>card(`<h3>${esc(h.titre)}</h3><p class="muted">${esc(h.date)} • ${esc(h.chantier||'')}</p><p>${esc(h.detail||'')}</p>${itemActions('historique',h.id)}`)).join(''):empty('Historique vide','Chaque ajout ou modification est consigné ici.','+ Ajouter une entrée',"editItem('historique')"));
+}
+function journalView(){
+ $('#app').innerHTML=`<h2>Journal de chantier</h2>`+(DB.historique.length?DB.historique.slice().reverse().map(h=>card(`<h3>${esc(h.titre)}</h3><p class="muted">${esc(h.date)} • ${esc(h.chantier||'')}</p><p>${esc(h.detail||'')}</p>`)).join(''):empty('Journal vide','Les actions faites dans l\'application s\'y inscrivent automatiquement.','',''));
+}
+function logHist(titre,detail){DB.historique.push({id:uid(),date:today(),titre,detail,chantier:DB.settings.project||''})}
+/* ---- assistant ---- */
+function assistant(){
+ $('#app').innerHTML=`<h2>Assistant IA chantier</h2>${card(`<p class="muted">Assistant local : il reformule vos textes et propose des checklists. Il n'invente aucune observation technique et ne remplace pas la validation du BET.</p>
+ <label>Votre observation / recommandation</label><textarea id="aiTxt" rows="5" placeholder="Ex : ferraillage semelle conforme plan, enrobage ok…"></textarea>
+ <div class="row"><button onclick="aiReform()">Reformuler en français pro</button><button class="alt" onclick="aiCheck()">Checklist réception</button></div>
+ <label>Type de réception</label><select id="aiType">${RECEPT.map(r=>`<option>${r}</option>`).join('')}</select>
+ <div id="aiOut" style="white-space:pre-wrap;margin-top:12px"></div>`)}
+ ${card(`<h3>Termes BTP</h3><p class="muted">NC : non-conformité • PV : procès-verbal • BET : bureau d'études techniques • HSP : hauteur sous plafond • Enrobage : distance entre armature et parement du béton • Attentes : barres en attente pour liaison avec l'élément supérieur • Remblai sous dallage : remblai compacté sous la dalle.</p>`)}`;
+}
+function aiReform(){
+ let t=$('#aiTxt').value.trim();if(!t)return notify('Écrivez d\'abord votre observation.');
+ t=t.replace(/\s+/g,' ').replace(/\bok\b/gi,'conforme').replace(/\bpas bon\b/gi,'non conforme').replace(/\bpas conforme\b/gi,'non conforme').replace(/\bun peu\b/gi,'').replace(/\s+/g,' ').trim();
+ t=t[0].toUpperCase()+t.slice(1);if(!/[.!]$/.test(t))t+='.';
+ $('#aiOut').textContent='Observation reformulée (à valider par le BET) :\n'+t+'\n\nRecommandation : procéder conformément aux plans d\'exécution validés et consigner le résultat dans le PV de réception.';
+}
+const CHECKLISTS={
+'Fonds de fouille':['Implantation et axes conformes au plan','Cote et niveau du fond de fouille','Dimensions et emprise','Nature et portance du sol','Propreté du fond (ni remblai, ni eau)','Talutage ou blindage des parois','Évacuation des terres'],
+'Béton de propreté':['Épaisseur (5 à 10 cm)','Fond compacté et propre','Dimensions débordant des semelles','Dosage et provenance du béton','Cure du béton'],
+'Coffrage et ferraillage des fondations':['Plans d\'exécution disponibles sur place','Section et espacement des aciers','Enrobage et cales','Longueur des recouvrements','Attentes poteaux et voiles (nombre, position, longueur)','Stabilité du coffrage et étaiement','Propreté du fond de coffrage','Réservations et gaines'],
+'Longrines':['Axes et niveaux','Section du coffrage','Ferraillage selon plan','Enrobage','Recouvrements et abouts','Planéité','Cure après coulage'],
+'Dallage':['Compactage du remblai sous dallage','Couche de forme et film polyane','Épaisseur de la dalle','Treillis soudé et recouvrements','Joints de dilatation','Niveaux et pentes','Cure'],
+'Poteaux et voiles':['Implantation et aplomb (verticalité)','Section et coffrage','Ferraillage, cadres et espacements','Enrobage','Propreté avant coulage','Réservations et gaines','Étaiement','Cure'],
+'Coffrage et ferraillage des planchers':['Étaiement et stabilité','Coffrage et joints','Ferraillage (section, espacement, sens)','Enrobage','Réservations et trémies','Gaines électriques et plomberie (GA)','Balcons et acrotères','Propreté avant coulage'],
+'Avant coulage du béton':['Bon de livraison (classe, dosage, heure)','Consistance / affaissement','Ferraillage conforme et non déplacé','Enrobage et cales','Réservations en place','Propreté du coffrage','Moyens de vibration','Cure prévue','Prélèvement d\'éprouvettes'],
+'Topographique':['Implantation générale','Axes et cotes altimétriques','Références et repères','Conformité au plan de masse','PV de récolement']};
+function aiCheck(){
+ let t=$('#aiType').value,list=CHECKLISTS[t]||['Plans d\'exécution validés sur place','Dimensions et implantation','Ferraillage / coffrage selon plan','Enrobage','Réservations et gaines','Photos avant fermeture','Observations et réserves à consigner'];
+ $('#aiOut').textContent='Checklist — '+t+'\n'+list.map(x=>'☐ '+x).join('\n');
+}
+/* ---- rapports ---- */
+function rapports(){
+ $('#app').innerHTML=`<h2>Générer un document</h2>${card(`<label>Type</label><select id="repType">
+ <option value="journalier">Rapport journalier</option><option value="hebdo">Rapport hebdomadaire</option><option value="avancement">Rapport d'avancement</option>
+ <option value="qualite">Rapport qualité</option><option value="reserves">Liste des réserves</option><option value="visite">Compte rendu de visite</option></select>
+ <label>Chantier</label><input id="repCh" value="${esc(DB.settings.project||'')}"><label>Vos observations (aucune invention automatique)</label><textarea id="repObs" rows="6"></textarea>
+ <div class="row"><button onclick="genReport('pdf')">Exporter PDF</button><button class="alt" onclick="genReport('doc')">Exporter Word</button></div>
+ <p class="muted">Le document reprend uniquement les données enregistrées dans l'application et vos observations.</p>`)}`;
+}
+function reportText(type,ch,obs){
+ let L=[],add=s=>L.push(s),wrap=(s,n)=>{s=String(s||'');let out=[];while(s.length>n){let c=s.lastIndexOf(' ',n);if(c<20)c=n;out.push(s.slice(0,c));s=s.slice(c+1)}out.push(s);return out};
+ let title={journalier:'RAPPORT JOURNALIER',hebdo:'RAPPORT HEBDOMADAIRE',avancement:'ÉTAT D\'AVANCEMENT',qualite:'RAPPORT QUALITÉ',reserves:'LISTE DES RÉSERVES',visite:'COMPTE RENDU DE VISITE'}[type]||'RAPPORT';
+ let from=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
+ add('NEXT ÉTUDES — Bureau d\'études d\'ingénierie');add(title);add('');
+ add('Chantier : '+ch);add('Date : '+today());
+ if(type==='hebdo')add('Période : du '+from+' au '+today());
+ add('Rédigé par : '+(DB.settings.redacteur||'Kamal Moushi'));add('');
+ if(type==='avancement'||type==='hebdo'||type==='journalier'||type==='qualite'){
+  add('Avancement par immeuble :');
+  DB.immeubles.forEach(x=>{wrap('- '+x.numero+' : '+x.phase+', '+(x.avancement||0)+' %'+(x.problemes?' — problème : '+x.problemes:''),92).forEach(add)});
+  add('');
+ }
+ if(type==='qualite'||type==='reserves'){
+  add('Réceptions non conformes ou en attente :');
+  let bad=DB.receptions.filter(r=>r.resultat!=='Conforme');
+  if(bad.length)bad.forEach(r=>{wrap('- '+r.date+' '+r.type+' '+r.immeuble+' : '+r.resultat+(r.observations?' — '+r.observations:'')+(r.reserves?' — réserves : '+r.reserves:''),92).forEach(add)});else add('- Aucune');
+  add('');
+  add('Non-conformités à lever :');
+  let open=DB.nc.filter(x=>x.statut!=='Clôturée');
+  if(open.length)open.forEach(x=>{wrap('- '+(x.numero||'NC')+' '+x.immeuble+' '+(x.element||'')+' ('+(x.gravite||'')+') : '+(x.description||'')+' — action : '+(x.action||'à définir'),92).forEach(add)});else add('- Aucune');
+  add('');
+ }
+ if(type==='journalier'||type==='hebdo'||type==='visite'){
+  add('Réceptions de la période :');
+  let rec=DB.receptions.filter(r=>r.date>=(type==='journalier'?today():from));
+  if(rec.length)rec.forEach(r=>{wrap('- '+r.date+' '+r.type+' '+r.immeuble+' : '+r.resultat,92).forEach(add)});else add('- Aucune');
+  add('');
+  add('Non-conformités ouvertes : '+(DB.nc.filter(x=>x.statut!=='Clôturée').length));
+  add('');
+ }
+ add('Observations du technicien :');
+ wrap(obs||'(à compléter)',92).forEach(add);
+ add('');add('Rédigé par : '+(DB.settings.redacteur||'Kamal Moushi'));add('Validation BET : ');
+ return L.join('\n');
+}
+function genReport(fmt){
+ let sel=$('#repType');if(!sel)return notify('Ouvrez « Générer un document » pour choisir le type.');
+ let type=sel.selectedOptions[0].text,ch=$('#repCh').value,body=reportText(sel.value,ch,$('#repObs').value);
+ downloadDoc(type+' - '+ch,body,fmt);logHist(type+' généré',ch);save();notify('Document enregistré');
+}
+function genDoc(kind,id,fmt='pdf'){
+ let title,body;
+ if(kind==='pv'){
+  let r=DB.receptions.find(x=>x.id===id);if(!r)return notify('Réception introuvable.');
+  title='PV de réception — '+r.type;
+  body=['NEXT ÉTUDES — Bureau d\'études d\'ingénierie','PV DE RÉCEPTION TECHNIQUE','',
+   'Chantier : '+r.chantier,'Immeuble : '+r.immeuble,'Type de réception : '+r.type,'Date : '+r.date,
+   'Résultat : '+r.resultat,'Responsable : '+(r.responsable||''),'',
+   'Observations :',r.observations||'—','','Réserves :',r.reserves||'—','',
+   'Recommandations :',r.recommandations||'—','',
+   'Rédigé par : '+(DB.settings.redacteur||'Kamal Moushi'),'','Signature BET :','Signature Entreprise :'].join('\n');
+ }else{
+  let x=DB.nc.find(v=>v.id===id);if(!x)return notify('NC introuvable.');
+  title='Fiche de non-conformité '+(x.numero||'');
+  body=['NEXT ÉTUDES — Bureau d\'études d\'ingénierie','FICHE DE NON-CONFORMITÉ','',
+   'N° : '+(x.numero||''),'Chantier : '+x.chantier,'Immeuble : '+x.immeuble,'Élément : '+(x.element||''),
+   'Date : '+(x.date||''),'Gravité : '+(x.gravite||''),'Statut : '+x.statut,'',
+   'Description :',x.description||'—','','Risques :',x.risques||'—','',
+   'Action corrective demandée :',x.action||'—','','Mode opératoire de reprise :',x.mode||'—','',
+   'Vérification après reprise :',x.verif||'—','','Validation BET : '+(x.validation||''),'',
+   'Rédigé par : '+(DB.settings.redacteur||'Kamal Moushi'),'','Photos : voir les pièces jointes dans l\'application.'].join('\n');
+ }
+ downloadDoc(title,body,fmt);
+}
+function downloadDoc(title,body,fmt){
+ let name=title.replace(/[^\wÀ-ÿ -]+/g,'').replace(/\s+/g,' ').trim();
+ if(window.Android&&Android.savePdf&&fmt==='pdf'){Android.savePdf(name+'.pdf',title,body);return}
+ if(window.Android&&Android.saveText){
+  Android.saveText(name+(fmt==='pdf'?'.txt':'.doc'),fmt==='pdf'?'text/plain':'application/msword',
+   fmt==='pdf'?body:`<html><head><meta charset="utf-8"></head><body><h2 style="color:#0a2f5e">NEXT ÉTUDES</h2><h3>${esc(title)}</h3><pre style="font-family:Arial;white-space:pre-wrap">${esc(body)}</pre></body></html>`);
+  return;
+ }
+ let blob=new Blob([fmt==='pdf'?body:`<html><head><meta charset="utf-8"></head><body><h2>NEXT ÉTUDES</h2><h3>${esc(title)}</h3><pre style="font-family:Arial;white-space:pre-wrap">${esc(body)}</pre></body></html>`],{type:fmt==='pdf'?'text/plain':'application/msword'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+(fmt==='pdf'?'.txt':'.doc');document.body.appendChild(a);a.click();a.remove();
+}
+/* ---- formulaires ---- */
+const FIELDS={
+ chantiers:[['nom','Nom du chantier','text'],['maitre','Maître d\'ouvrage','text'],['entreprise','Entreprise','text'],['bet','Bureau d\'études','text'],['architecte','Architecte','text'],['adresse','Adresse / localisation','text'],['debut','Date de début','date'],['infos','Informations générales','textarea'],['photo','Photo du chantier','photo'],['archive','Statut du chantier','archive']],
+ immeubles:[['chantier','Chantier','text'],['numero','Numéro immeuble','text'],['phase','Phase','phase'],['avancement','Avancement (%)','number'],['obs','Observations','textarea'],['problemes','Problèmes constatés','textarea'],['photo','Photo avant / après','photo']],
+ receptions:[['chantier','Chantier','text'],['immeuble','Immeuble','text'],['type','Type de réception','recept'],['date','Date','date'],['resultat','Résultat','resultat'],['observations','Observations','textarea'],['reserves','Réserves émises','textarea'],['recommandations','Recommandations','textarea'],['responsable','Responsable','text'],['pv','PV associé (n°)','text'],['coulage','Date de coulage (suivi 28 j)','date'],['photo','Photo','photo']],
+ nc:[['numero','Numéro NC','text'],['chantier','Chantier','text'],['immeuble','Immeuble','text'],['element','Élément concerné','text'],['date','Date','date'],['description','Description du problème','textarea'],['gravite','Gravité','gravite'],['risques','Risques identifiés','textarea'],['action','Action corrective demandée','textarea'],['mode','Mode opératoire de reprise','textarea'],['verif','Vérification après reprise','textarea'],['validation','Validation du BET','text'],['statut','Statut','ncstatut'],['photo','Photo','photo']],
+ docs:[['nom','Nom','text'],['categorie','Catégorie','cat'],['chantier','Chantier','text'],['motscles','Immeuble / mots-clés','text'],['commentaire','Commentaire personnel','textarea'],['statut','Statut','docstatut'],['version','Version','text']],
+ taches:[['titre','Titre','text'],['description','Description','textarea'],['chantier','Chantier','text'],['echeance','Date limite','date'],['priorite','Priorité','priorite'],['statut','Statut','tstatut']],
+ notes:[['texte','À ne pas oublier','textarea'],['date','Date','date']],
+ historique:[['titre','Titre','text'],['chantier','Chantier','text'],['date','Date','date'],['detail','Détail / décision / solution','textarea']]};
+const OPTS={phase:PHASES,recept:RECEPT,cat:CATS,resultat:['Conforme','Non conforme','En attente'],gravite:GRAVITE,priorite:['Faible','Moyenne','Haute','Urgente'],ncstatut:['Ouverte','En cours','À vérifier','Clôturée'],tstatut:['À faire','En cours','Terminée'],docstatut:['À consulter','En cours','Validé','Archivé'],archive:['Non','Archivé']};
+const REQUIRED={chantiers:['nom'],immeubles:['numero','chantier'],receptions:['type','immeuble','date'],nc:['immeuble','element','description'],docs:['nom'],taches:['titre'],notes:['texte'],historique:['titre']};
+const LABEL={};Object.keys(FIELDS).forEach(c=>FIELDS[c].forEach(f=>LABEL[f[0]]=f[1]));
+function fieldHTML(f,it){
+ let [name,label,type]=f,v=it[name];
+ if(type==='photo')return `<label>${esc(label)}</label><div class="phofield"><input type="hidden" name="${name}" value="${esc(v||'')}">
+  ${v?`<img class="ph" src="${esc(v)}">`:''}
+  <div class="row"><label class="btn small">📷 Photo<input type="file" accept="image/*" capture="environment" hidden onchange="formPhoto(this)"></label><label class="btn small alt">🖼 Galerie<input type="file" accept="image/*" hidden onchange="formPhoto(this)"></label>${v?`<button type="button" class="small danger" onclick="clearFormPhoto(this)">Retirer</button>`:''}</div></div>`;
+ if(type==='textarea')return `<label>${esc(label)}</label><textarea name="${name}" rows="3">${esc(v||'')}</textarea>`;
+ if(OPTS[type]){
+  let opts=OPTS[type].slice();if(v!==undefined&&v!==null&&v!==''&&opts.indexOf(String(v))<0)opts.unshift(String(v));
+  return `<label>${esc(label)}</label><select name="${name}">${opts.map(o=>`<option ${String(v)===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ }
+ if(type==='number')return `<label>${esc(label)}</label><input name="${name}" type="number" min="0" max="100" step="1" value="${esc(v??'')}" inputmode="numeric">`;
+ return `<label>${esc(label)}</label><input name="${name}" type="${type}" value="${esc(v??'')}">`;
+}
+function editItem(coll,id){
+ let it=id?Object.assign({},DB[coll].find(x=>x.id===id)||{}):null;
+ if(!it||!it.id)it={id:uid(),chantier:DB.settings.project||'',date:today(),echeance:today(),bet:'NEXT ÉTUDES',statut:coll==='nc'?'Ouverte':coll==='taches'?'À faire':'À consulter',resultat:'En attente',priorite:'Moyenne',gravite:'À évaluer',phase:'Fondations',avancement:0,archive:'Non',type:coll==='receptions'?RECEPT[0]:''};
+ if(coll==='nc'&&!id)it.numero=nextNCNumber();
+ if(coll==='chantiers')it.archive=(it.archive===true||it.archive==='true')?'Archivé':'Non';
+ if(coll==='notes'&&!it.date)it.date=today();
+ if(coll==='immeubles'&&!it.chantier)it.chantier=DB.settings.project||'';
+ dlg.innerHTML=`<form onsubmit="return saveItem(event,'${coll}','${it.id}')"><h2>${id?'Modifier':'Ajouter'} — ${esc(coll==='nc'?'non-conformité':coll==='receptions'?'réception':coll==='taches'?'tâche':coll==='notes'?'note':coll==='immeubles'?'immeuble':coll==='chantiers'?'chantier':coll==='docs'?'document':'entrée')}</h2>`+
+ FIELDS[coll].map(f=>fieldHTML(f,it)).join('')+
+ `<div class="row"><button>Enregistrer</button><button type="button" class="alt" onclick="dlg.close()">Annuler</button></div></form>`;
+ dlg.showModal();
+}
+function nextNCNumber(){
+ let max=0;DB.nc.forEach(x=>{let m=String(x.numero||'').match(/(\d+)/);if(m)max=Math.max(max,+m[1])});
+ return 'NC-'+String(max+1).padStart(3,'0');
+}
+function saveItem(e,coll,id){
+ e.preventDefault();
+ let fd=new FormData(e.target),it=DB[coll].find(x=>x.id===id)||{id};
+ FIELDS[coll].forEach(f=>{let v=fd.get(f[0]);it[f[0]]=typeof v==='string'?v.trim():v});
+ if(coll==='chantiers')it.archive=(it.archive==='Archivé'||it.archive==='true');
+ if(coll==='immeubles'){it.maj=today();let a=Number(it.avancement);if(isNaN(a)||a<0||a>100)return formError(e,'avancement','L\'avancement doit être un nombre entre 0 et 100.');it.avancement=a}
+ for(let k of (REQUIRED[coll]||[])){
+  if(!it[k]||String(it[k]).trim()===''){return formError(e,k,'Ce champ est obligatoire : '+LABEL[k]+'.')}
+ }
+ if(coll==='notes'&&!it.date)it.date=today();
+ if(!DB[coll].includes(it))DB[coll].push(it);
+ logHist('Mise à jour '+coll,(it.nom||it.titre||it.numero||it.texte||it.id)+'');
+ save();dlg.close();render();
+ return false;
+}
+function formError(e,name,msg){
+ let el=e.target.querySelector(`[name="${name}"]`);
+ if(el){el.classList.add('bad');el.focus();if(el.scrollIntoView)el.scrollIntoView({block:'center'})}
+ notify(msg);return false;
+}
+function delItem(coll,id){
+ if(!confirm('Mettre à la corbeille ? Vous pourrez le restaurer depuis Plus → Corbeille.'))return;
+ let it=DB[coll].find(x=>x.id===id);if(!it)return;
+ DB.corbeille.push({id:uid(),coll,item:it,deletedAt:new Date().toISOString(),label:it.nom||it.titre||it.numero||it.texte||coll});
+ DB[coll]=DB[coll].filter(x=>x.id!==id);
+ logHist('Suppression (corbeille)',coll+' '+(it.nom||it.titre||id));save();render();
+}
+function quickAdd(){
+ dlg.innerHTML=`<h2>Ajouter</h2><div class="quick">
+ <button onclick="dlg.close();editItem('receptions')">Réception</button>
+ <button onclick="dlg.close();editItem('nc')">Non-conformité</button>
+ <button onclick="dlg.close();editItem('taches')">Tâche</button>
+ <button onclick="dlg.close();editItem('notes')">Note</button>
+ <button onclick="dlg.close();docImportDialog()">Document</button>
+ <button onclick="dlg.close();go('photos')">Photo</button>
+ <button onclick="dlg.close();go('rapports')">Rapport</button>
+ <button onclick="dlg.close();editItem('immeubles')">Immeuble</button>
+ <button class="alt" onclick="dlg.close()">Fermer</button></div>`;
+ dlg.showModal();
+}
+/* ---- photos ---- */
+function shrink(file,maxPx=1280,q=.75){
+ return new Promise((res,rej)=>{
+  let img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{let sc=Math.min(1,maxPx/Math.max(img.width,img.height));let cv=document.createElement('canvas');
+   cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+   URL.revokeObjectURL(url);res(cv.toDataURL('image/jpeg',q))};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('image'))};
+  img.src=url;
+ });
+}
+function formPhoto(inp){
+ let f=inp.files[0];if(!f)return;
+ let box=inp.closest('.phofield'),hid=box.querySelector('input[type=hidden]');
+ shrink(f).then(d=>{hid.value=d;
+  let im=box.querySelector('img.ph');if(!im){im=document.createElement('img');im.className='ph';box.insertBefore(im,box.querySelector('.row'))}im.src=d;
+  let rm=box.querySelector('button.danger');if(!rm){let b=document.createElement('button');b.type='button';b.className='small danger';b.textContent='Retirer';b.onclick=function(){clearFormPhoto(this)};box.querySelector('.row').appendChild(b)}
+  notify('Photo ajoutée');
+ }).catch(()=>notify('Image illisible.'));
+}
+function clearFormPhoto(btn){
+ let box=btn.closest('.phofield');box.querySelector('input[type=hidden]').value='';
+ let im=box.querySelector('img.ph');if(im)im.remove();btn.remove();
+}
+let pendingPhotos=[];
+function photosView(){
+ let f=window._f_photos||'';
+ let list=DB.photos.filter(p=>!f||JSON.stringify(p).toLowerCase().includes(f.toLowerCase())).slice().reverse();
+ $('#app').innerHTML=`<h2>Photos</h2>${card(`<div class="row"><label class="btn">📷 Caméra<input type="file" accept="image/*" capture="environment" multiple hidden onchange="stagePhotos(this)"></label>
+ <label class="btn alt">🖼 Galerie<input type="file" accept="image/*" multiple hidden onchange="stagePhotos(this)"></label></div>
+ <p class="muted">Après sélection, vous choisissez le classement. Aucun classement automatique.</p>`)}
+ <input placeholder="Filtrer chantier / immeuble / intervention…" data-sk="photos" value="${esc(f)}" oninput="setFilter(this)">
+ <div class="row"><button class="alt" onclick="comparePhotos()">Comparer avant / après</button></div><div id="cmp"></div>
+ <p class="muted">${list.length} photo(s).</p>
+ ${list.length?`<div class="gallery">${list.map(p=>card(`<img src="${esc(p.data)}"><p><b>${esc(p.description||p.categorie||'Photo')}</b></p>
+ <p class="muted">${esc(p.chantier)} • ${esc(p.immeuble||'')} ${esc(p.etage||'')}<br>${esc(p.element||'')} • ${esc(p.destination||'')} ${esc(p.ref||'')}<br>${esc(p.tag||'')} • ${esc((p.date||'').slice(0,16).replace('T',' '))}</p>
+ <div class="row"><button class="small alt" onclick="movePhoto('${p.id}')">Modifier</button><button class="small danger" onclick="delItem('photos','${p.id}')">Supprimer</button></div>`)).join('')}</div>`:empty('Aucune photo','Prenez une photo du ferraillage, du coffrage ou de la réserve, puis classez-la par immeuble et élément.','','')}`;
+}
+function stagePhotos(inp){pendingPhotos=[...inp.files];if(!pendingPhotos.length)return;classifyDialog()}
+function classifyDialog(editId){
+ let p=editId?DB.photos.find(x=>x.id===editId):{};
+ dlg.innerHTML=`<form onsubmit="return savePhotos(event,'${editId||''}')"><h2>Classer ${editId?'la photo':pendingPhotos.length+' photo(s)'}</h2>
+ <label>Chantier / Projet</label><select name="chantier">${DB.chantiers.map(c=>`<option ${p.chantier===c.nom?'selected':''}>${esc(c.nom)}</option>`).join('')}<option ${p.chantier==='Personnel / MA MÉMOIRE'?'selected':''}>Personnel / MA MÉMOIRE</option></select>
+ <label>Immeuble</label><input name="immeuble" value="${esc(p.immeuble||'')}" placeholder="IMM 10">
+ <label>Étage</label><input name="etage" value="${esc(p.etage||'')}" placeholder="RDC, 1er étage…">
+ <label>Élément de construction</label><input name="element" value="${esc(p.element||'')}" placeholder="Semelle S5, poteau P2, voile…">
+ <label>Destination</label><select name="destination">${['Chantier','Réception technique','Non-conformité','Rapport d\'avancement','Observation','Tâche','MA MÉMOIRE'].map(d=>`<option ${p.destination===d?'selected':''}>${esc(d)}</option>`).join('')}</select>
+ <label>Référence (n° réception, NC, tâche…)</label><input name="ref" value="${esc(p.ref||'')}">
+ <label>Catégorie</label><input name="categorie" value="${esc(p.categorie||'')}" placeholder="Ferraillage, coffrage, reprise…">
+ <label>Avant / Après</label><select name="tag"><option></option><option ${p.tag==='Avant'?'selected':''}>Avant</option><option ${p.tag==='Après'?'selected':''}>Après</option></select>
+ <label>Description</label><textarea name="description">${esc(p.description||'')}</textarea>
+ <div class="row"><button>Enregistrer</button><button type="button" class="alt" onclick="dlg.close()">Annuler</button></div></form>`;
+ dlg.showModal();
+}
+function movePhoto(id){classifyDialog(id)}
+function savePhotos(e,editId){
+ e.preventDefault();
+ let fd=new FormData(e.target),meta={};['chantier','immeuble','etage','element','destination','ref','categorie','tag','description'].forEach(k=>meta[k]=fd.get(k));
+ if(editId){let p=DB.photos.find(x=>x.id===editId);if(!p)return false;Object.assign(p,meta);save();dlg.close();render();return false}
+ if(!pendingPhotos.length)return false;
+ let files=pendingPhotos.slice(),done=0;
+ files.forEach(f=>shrink(f).then(d=>{
+  DB.photos.push({id:uid(),data:d,date:new Date().toISOString(),...meta});
+  if(meta.destination==='MA MÉMOIRE')DB.memoire.push({id:uid(),titre:meta.description||'Photo chantier',type:'Photo',dossier:'Photos',categorie:meta.categorie,description:meta.description,motscles:(meta.immeuble||'')+' '+(meta.element||''),projet:meta.chantier,favori:false,archive:false,date:today(),data:d,nom:f.name});
+  if(++done===files.length){logHist('Photos ajoutées',done+' photo(s) — '+meta.chantier+' '+meta.immeuble);pendingPhotos=[];if(save()){dlg.close();go('photos');notify(done+' photo(s) enregistrée(s)')}}
+ }).catch(()=>{if(++done===files.length){pendingPhotos=[];save();dlg.close();render()}}));
+ return false;
+}
+function comparePhotos(){
+ let av=DB.photos.filter(p=>p.tag==='Avant'),ap=DB.photos.filter(p=>p.tag==='Après');
+ $('#cmp').innerHTML=card(`<h3>Avant / Après</h3><div class="compare"><div><label>Avant</label><select onchange="document.getElementById('cmpA').src=this.value">${av.map(p=>`<option value="${esc(p.data)}">${esc(p.immeuble)} ${esc(p.element)} ${esc((p.date||'').slice(0,10))}</option>`).join('')}</select><img id="cmpA" src="${av[0]?esc(av[0].data):''}"></div>
+ <div><label>Après</label><select onchange="document.getElementById('cmpB').src=this.value">${ap.map(p=>`<option value="${esc(p.data)}">${esc(p.immeuble)} ${esc(p.element)} ${esc((p.date||'').slice(0,10))}</option>`).join('')}</select><img id="cmpB" src="${ap[0]?esc(ap[0].data):''}"></div></div>
+ ${(!av.length||!ap.length)?'<p class="muted">Marquez des photos « Avant » et « Après » lors du classement.</p>':''}`);
+}
+/* ---- MA MÉMOIRE ---- */
+function memoireView(){
+ let f=window._f_memoire||'';
+ let list=DB.memoire.filter(m=>!f||JSON.stringify(m).toLowerCase().includes(f.toLowerCase())).slice().reverse();
+ $('#app').innerHTML=`<h2>MA MÉMOIRE</h2>
+ ${card(`<div class="row"><button onclick="addDossier()">+ Dossier</button><label class="btn alt">Importer fichier<input type="file" multiple hidden onchange="importMemoire(this)"></label><button class="alt" onclick="addMemoireNote()">+ Note / idée</button></div>
+ <p class="muted">Dossiers : ${DB.dossiers.map(d=>esc(d.nom)).join(' • ')||'aucun'}</p>`)}
+ <input placeholder="Rechercher dans ma mémoire…" data-sk="memoire" value="${esc(f)}" oninput="setFilter(this)">
+ ${list.length?list.map(m=>card(`<h3>${m.favori?'★ ':''}${esc(m.titre)}</h3>
+ <p class="muted">${esc(m.type||'')} • ${esc(m.dossier||'')} • ${esc(m.categorie||'')} • ${esc(m.date||'')} ${m.projet?'• '+esc(m.projet):'• Personnel'} ${m.archive?'• Archivé':''}</p>
+ <p>${esc(m.description||'')}</p><p class="muted">${esc(m.motscles||'')}</p>
+ ${m.data&&String(m.data).startsWith('data:image')?`<img class="ph" src="${esc(m.data)}">`:''}
+ <div class="row">${m.data?`<button class="small" onclick="openStored('${m.id}')">Ouvrir / enregistrer</button>`:''}
+ <button class="small alt" onclick="memFav('${m.id}')">${m.favori?'Retirer favori':'★ Favori'}</button>
+ <button class="small alt" onclick="memArchive('${m.id}')">${m.archive?'Désarchiver':'Archiver'}</button>
+ <button class="small danger" onclick="delItem('memoire','${m.id}')">Supprimer</button></div>`)).join(''):empty('Mémoire vide','Gardez ici vos fiches techniques, notes et documents personnels.','+ Note / idée','addMemoireNote()')}`;
+}
+function addDossier(){
+ dlg.innerHTML=`<form onsubmit="return saveDossier(event)"><h2>Nouveau dossier</h2><label>Nom du dossier</label><input name="nom" placeholder="Ex : Béton, Acier, Sécurité">
+ <div class="row"><button>Créer</button><button type="button" class="alt" onclick="dlg.close()">Annuler</button></div></form>`;dlg.showModal();
+}
+function saveDossier(e){
+ e.preventDefault();let n=(new FormData(e.target).get('nom')||'').trim();
+ if(!n){notify('Donnez un nom au dossier.');return false}
+ DB.dossiers.push({id:uid(),nom:n});save();dlg.close();render();return false;
+}
+function addMemoireNote(){
+ dlg.innerHTML=`<form onsubmit="return saveMemoireNote(event)"><h2>Nouvelle note</h2><label>Titre</label><input name="titre" placeholder="Ex : Enrobage minimum poutres">
+ <label>Note / information à conserver</label><textarea name="contenu" rows="4"></textarea>
+ <label>Mots-clés</label><input name="motscles" placeholder="béton, poutre, norme">
+ <div class="row"><button>Enregistrer</button><button type="button" class="alt" onclick="dlg.close()">Annuler</button></div></form>`;dlg.showModal();
+}
+function saveMemoireNote(e){
+ e.preventDefault();let fd=new FormData(e.target),t=(fd.get('titre')||'').trim();
+ if(!t){notify('Donnez un titre à la note.');return false}
+ DB.memoire.push({id:uid(),titre:t,type:'Note',dossier:DB.dossiers[0]?DB.dossiers[0].nom:'Notes',categorie:'',description:fd.get('contenu')||'',motscles:fd.get('motscles')||'',projet:'',favori:false,archive:false,date:today(),data:'',nom:''});
+ save();dlg.close();render();return false;
+}
+function importMemoire(inp){
+ [...inp.files].forEach(f=>{let r=new FileReader();r.onload=()=>{
+  let keep=f.size<3500000;
+  DB.memoire.push({id:uid(),titre:f.name,type:f.type||'Fichier',dossier:DB.dossiers[0]?DB.dossiers[0].nom:'Documents',categorie:'',description:'',motscles:'',projet:'',favori:false,archive:false,date:today(),data:keep?r.result:'',nom:f.name});
+  if(!keep)notify(f.name+' : fichier volumineux, fiche créée sans copie intégrée.');
+  save();render();};r.readAsDataURL(f);});
+}
+function memFav(id){let m=DB.memoire.find(x=>x.id===id);if(!m)return;m.favori=!m.favori;save();render()}
+function memArchive(id){let m=DB.memoire.find(x=>x.id===id);if(!m)return;m.archive=!m.archive;save();render()}
+/* ---- carnet / agenda / checklists ---- */
+function simpleView(title,coll,fmt){
+ let f=window['_f_'+coll]||'';
+ let list=DB[coll].filter(x=>!f||JSON.stringify(x).toLowerCase().includes(f.toLowerCase())).slice().reverse();
+ $('#app').innerHTML=`<div class="row"><h2 class="sp">${esc(title)}</h2><button onclick="addSimple('${coll}')">+ Ajouter</button></div>
+ <input placeholder="Rechercher…" data-sk="${coll}" value="${esc(f)}" oninput="setFilter(this)">`+
+ (list.length?list.map(x=>card(fmt(x)+`<div class="row"><button class="small danger" onclick="delItem('${coll}','${x.id}')">Supprimer</button></div>`)).join(''):`<p class="muted">Aucun élément pour le moment.</p>`);
+}
+const SIMPLE={
+ carnet:[['titre','Titre'],['categorie','Catégorie (béton, acier, coffrage…)'],['chantier','Chantier'],['immeuble','Immeuble'],['contenu','Observation / information technique']],
+ agenda:[['titre','Titre du rappel'],['date','Date'],['heure','Heure'],['type','Type (réception, coulage, PV, NC, tâche…)'],['chantier','Chantier'],['note','Note']],
+ checklists:[['titre','Titre checklist'],['type','Type (fondations, longrines, dallage, poteaux, voiles, planchers)'],['items','Points de contrôle (un par ligne)']]};
+function addSimple(coll){
+ dlg.innerHTML=`<form onsubmit="return saveSimple(event,'${coll}')"><h2>Ajouter</h2>`+
+ SIMPLE[coll].map(f=>`<label>${esc(f[1])}</label>`+(f[0]==='contenu'||f[0]==='items'||f[0]==='note'?`<textarea name="${f[0]}" rows="4"></textarea>`:`<input name="${f[0]}" type="${f[0]==='date'?'date':f[0]==='heure'?'time':'text'}" value="${f[0]==='chantier'?esc(DB.settings.project||''):f[0]==='date'?today():''}">`)).join('')+
+ `<div class="row"><button>Enregistrer</button><button type="button" class="alt" onclick="dlg.close()">Annuler</button></div></form>`;dlg.showModal();
+}
+function saveSimple(e,coll){
+ e.preventDefault();let fd=new FormData(e.target),o={id:uid(),date:today(),fait:false};
+ SIMPLE[coll].forEach(f=>o[f[0]]=(fd.get(f[0])||'').toString().trim());
+ if(!o.titre){notify('Le titre est obligatoire.');return false}
+ if(coll==='checklists')o.done={};
+ if(coll==='agenda'&&!o.date)o.date=today();
+ DB[coll].push(o);logHist('Ajout '+coll,o.titre);save();dlg.close();render();return false;
+}
+function carnetView(){simpleView('Carnet Technique','carnet',x=>`<h3>${esc(x.titre)}</h3><p class="muted">${esc(x.categorie||'')} • ${esc(x.chantier||'')} • ${esc(x.immeuble||'')} • ${esc(x.date||'')}</p><p style="white-space:pre-wrap">${esc(x.contenu||'')}</p>`)}
+function agendaView(){
+ simpleView('Agenda','agenda',x=>{let late=!x.fait&&x.date&&x.date<today();
+ return `<h3>${x.fait?'✓ ':''}${esc(x.titre)}</h3><p class="muted">${esc(x.date)} ${esc(x.heure||'')} • ${esc(x.type||'')} • ${esc(x.chantier||'')}${late?' • <b style="color:#9b1c1c">en retard</b>':''}</p><p>${esc(x.note||'')}</p><button class="small alt" onclick="agendaDone('${x.id}')">${x.fait?'Rouvrir':'Marquer fait'}</button> `});
+}
+function agendaDone(id){let a=DB.agenda.find(x=>x.id===id);if(!a)return;a.fait=!a.fait;save();render()}
+function checklistsView(){
+ simpleView('Checklists personnalisables','checklists',x=>`<h3>${esc(x.titre)}</h3><p class="muted">${esc(x.type||'')}</p>`+
+ String(x.items||'').split('\n').filter(Boolean).map((it,i)=>`<label style="display:block;font-weight:600;margin:4px 0"><input type="checkbox" style="width:auto;margin-right:8px" ${x.done&&x.done[i]?'checked':''} onchange="checkItem('${x.id}',${i})"> ${esc(it)}</label>`).join(''));
+}
+function checkItem(id,i){let c=DB.checklists.find(x=>x.id===id);if(!c)return;c.done=c.done||{};c.done[i]=!c.done[i];save()}
+/* ---- corbeille ---- */
+function corbeilleView(){
+ let list=DB.corbeille.slice().reverse();
+ $('#app').innerHTML=`<h2>Corbeille</h2>`+(list.length?list.map(x=>card(`<h3>${esc(x.label)}</h3><p class="muted">${esc(x.coll)} • ${esc((x.deletedAt||'').slice(0,16).replace('T',' '))}</p>
+ <div class="row"><button class="small" onclick="restoreTrash('${x.id}')">Restaurer</button><button class="small danger" onclick="purgeTrash('${x.id}')">Suppression définitive</button></div>`)).join(''):empty('Corbeille vide','Les éléments supprimés restent ici jusqu\'à leur suppression définitive.','',''));
+}
+function restoreTrash(id){let x=DB.corbeille.find(v=>v.id===id);if(!x)return;DB[x.coll]=DB[x.coll]||[];DB[x.coll].push(x.item);DB.corbeille=DB.corbeille.filter(v=>v.id!==id);save();render();notify('Élément restauré')}
+function purgeTrash(id){if(!confirm('Suppression DÉFINITIVE ? Cette action est irréversible.'))return;DB.corbeille=DB.corbeille.filter(v=>v.id!==id);save();render()}
+/* ---- recherche globale ---- */
+function rechercheView(){
+ let q=(window._f_glob||'').toLowerCase();
+ let cols=[['chantiers','Projet'],['immeubles','Immeuble'],['receptions','Réception'],['nc','NC'],['docs','Document'],['taches','Tâche'],['notes','Note'],['photos','Photo'],['memoire','MA MÉMOIRE'],['carnet','Carnet'],['agenda','Agenda'],['checklists','Checklist'],['historique','Historique']];
+ let res=q?cols.flatMap(([c,label])=>(DB[c]||[]).filter(x=>JSON.stringify(x).toLowerCase().includes(q)).map(x=>[label,c,x])):[];
+ $('#app').innerHTML=`<h2>Recherche globale</h2><input placeholder="Immeuble, photo, PV, note, fichier, tâche…" data-sk="glob" value="${esc(window._f_glob||'')}" oninput="setFilter(this)">
+ ${q?`<p class="muted">${res.length} résultat(s) pour « ${esc(window._f_glob)} »</p>`:'<p class="muted">Tapez un mot : immeuble, élément, référence, note.</p>'}`+
+ res.slice(0,80).map(([label,c,x])=>card(`<span class="badge">${esc(label)}</span><h3>${esc(x.nom||x.titre||x.numero||x.texte||x.description||x.type||'')}</h3><p class="muted">${esc([x.chantier,x.immeuble,x.date,x.categorie].filter(Boolean).join(' • '))}</p><p>${esc(String(x.description||x.detail||x.contenu||x.observations||'').slice(0,220))}</p>`)).join('');
+}
+/* ---- paramètres / sauvegarde ---- */
+function parametresView(){
+ let s=DB.settings,used=storageUsed(),pct=Math.min(100,Math.round(used/(5*1024*1024)*100));
+ $('#app').innerHTML=`<h2>Paramètres</h2>
+ ${card(`<label>Apparence</label><select onchange="setSetting('theme',this.value)"><option value="light" ${s.theme==='light'?'selected':''}>Clair</option><option value="dark" ${s.theme==='dark'?'selected':''}>Sombre</option><option value="auto" ${s.theme==='auto'?'selected':''}>Automatique (téléphone)</option></select>
+ <label>Projet actif</label><select onchange="setSetting('project',this.value)">${DB.chantiers.map(c=>`<option ${s.project===c.nom?'selected':''}>${esc(c.nom)}</option>`).join('')}</select>
+ <label>Rédacteur des documents</label><input value="${esc(s.redacteur||'')}" onchange="setSetting('redacteur',this.value)">`)}
+ ${card(`<h3>Statistiques</h3><p>Réceptions : ${DB.receptions.length} • NC ouvertes : ${DB.nc.filter(x=>x.statut!=='Clôturée').length} • NC clôturées : ${DB.nc.filter(x=>x.statut==='Clôturée').length}<br>
+ Tâches terminées : ${DB.taches.filter(t=>t.statut==='Terminée').length}/${DB.taches.length} • Photos : ${DB.photos.length} • Documents : ${DB.docs.length} • MA MÉMOIRE : ${DB.memoire.length}</p>
+ <h3 style="margin-top:14px">Stockage du téléphone</h3><div class="storbar ${pct>80?'hi':''}"><i style="width:${pct}%"></i></div><p class="muted">${Math.round(used/1024)} Ko utilisés (~${pct} % de la place disponible).</p>`)}
+ ${card(`<h3>Sauvegarde</h3><p class="muted">Tout est enregistré sur ce téléphone, sans connexion. Une sauvegarde exportée est le seul moyen de récupérer les données si l'application est désinstallée ou le téléphone perdu.</p>
+ <p class="muted">Dernière sauvegarde manuelle : ${esc((DB.backupMeta.lastManual||'—').slice(0,16).replace('T',' '))}</p>
+ <div class="row"><button onclick="manualBackup()">Exporter une sauvegarde</button><label class="btn alt">Restaurer un fichier<input type="file" accept=".json,application/json" hidden onchange="importDB(this)"></label>
+ <button class="alt" onclick="undoLast()">Annuler la dernière modification</button></div>`)}
+ ${card(`<h3>À propos</h3><p class="muted">NEXT ÉTUDES — Assistant Chantier v${VERSION}. Application 100 % locale : aucune donnée ne quitte le téléphone, aucun compte, aucune connexion nécessaire.</p>
+ <p class="muted">Assistant local et rapports : ils reprennent uniquement ce que vous avez saisi. Aucune observation technique n'est inventée ; la validation reste celle du BET.</p>`)}`;
+}
+function setSetting(k,v){DB.settings[k]=v;save();render()}
+function manualBackup(){DB.backupMeta.lastManual=new Date().toISOString();save();exportDB();render()}
+function exportDB(){
+ let txt=JSON.stringify(DB,null,1),name='NEXT-ETUDES-sauvegarde-'+today()+'.json';
+ if(window.Android&&Android.saveText){Android.saveText(name,'application/json',txt);return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function importDB(inp){
+ let f=inp.files[0];if(!f)return;
+ let r=new FileReader();
+ r.onload=()=>{
+  let parsed;
+  try{parsed=normalize(JSON.parse(r.result))}catch(e){notify('Fichier invalide : ce n\'est pas une sauvegarde NEXT ÉTUDES.');return}
+  let n=parsed.immeubles.length,rec=parsed.receptions.length,ph=parsed.photos.length;
+  if(!confirm(`Remplacer les données actuelles par cette sauvegarde ?\n\n${n} immeuble(s), ${rec} réception(s), ${ph} photo(s).\n\nLes données actuelles seront perdues.`))return;
+  DB=parsed;save();go('dashboard');notify('Sauvegarde importée');
+ };
+ r.readAsText(f);
+}
+function undoLast(){
+ let raw=null;try{raw=localStorage.getItem('nextEtudesUndo')}catch(e){}
+ if(!raw)return notify('Aucune modification à annuler.');
+ if(!confirm('Revenir à l\'état juste avant la dernière modification ?'))return;
+ try{DB=normalize(JSON.parse(raw))}catch(e){return notify('Restauration impossible.')}
+ save();render();notify('Dernière modification annulée');
+}
+/* ---- thème / démarrage ---- */
+function applyTheme(){
+ let th=DB.settings.theme,dark=th==='dark'||(th==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+ document.body.classList.toggle('dark',dark);
+}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
+/* restaurer la vue depuis l'URL, sinon tableau de bord */
+(function(){
+ let v=(location.hash||'').replace('#/','');
+ if(v)view=v;
+})();
+applyTheme();render();
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+</script>
+</body></html>

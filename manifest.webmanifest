@@ -1,0 +1,16 @@
+{
+  "name": "NEXT ÉTUDES — Assistant Chantier",
+  "short_name": "NEXT ÉTUDES",
+  "description": "Réceptions techniques, non-conformités, documents, photos et rapports de chantier. Fonctionne hors connexion.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef3f9",
+  "theme_color": "#0a2f5e",
+  "icons": [
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "logo.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+  ]
+}
