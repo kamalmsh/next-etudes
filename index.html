@@ -42,7 +42,7 @@ body.dark button.alt{background:#1b3555;color:#cfe8ff}body.dark .empty{color:#a9
 </style></head><body>
 <header><div class="hrow"><img src="logo.png" alt="NEXT ÉTUDES"><div class="htxt"><h1>NEXT ÉTUDES</h1><small>Assistant Chantier</small></div>
 <div class="topbtns"><button class="alt" onclick="capturePhoto()" aria-label="Prendre une photo" title="Prendre une photo" style="font-size:16px">📷</button><button class="alt" onclick="quickAdd()" aria-label="Ajouter" title="Ajouter">+</button><button class="alt" onclick="go('recherche')" aria-label="Recherche globale" title="Recherche">⌕</button></div></div>
-<span class="pill" id="hpill">● MANZAH BOUSKOURA</span></header>
+<span class="pill" id="hpill" style="display:none"></span></header>
 <main id="app"></main>
 <nav id="nav"></nav><dialog id="dlg"></dialog>
 <script>
@@ -56,9 +56,7 @@ const RECEPT=["Fonds de fouille","Béton de propreté","Coffrage et ferraillage 
 const CATS=["Plans d'architecture","Plans de structure et béton armé","Plans de coffrage","Plans de ferraillage","Plans de masse","CPS","Notes de calcul","Rapports de chantier","Rapports qualité","PV de réception","Fiches de non-conformité","Fiches techniques","Modes opératoires","Photos","Correspondances","Autres documents"];
 const GRAVITE=["Majeure","Modérée","À évaluer"];
 const COLLS=['chantiers','immeubles','receptions','nc','docs','taches','notes','historique','photos','memoire','dossiers','carnet','agenda','checklists','corbeille'];
-let seed={chantiers:[{id:'manzah',nom:'MANZAH BOUSKOURA',maitre:'Mohammed Bouzoubaa',entreprise:'BECOM',bet:'NEXT ÉTUDES',architecte:'',adresse:'Bouskoura, Casablanca',debut:'',infos:'17 immeubles R+4. Métrés préchargés IMM 10, 11, 12, 16 et 17 : béton total 820,42 m³, acier semelles+poteaux+longrines 69,50 T.',photo:'',archive:false}],
-immeubles:[10,11,12,16,17].map((n,i)=>({id:'imm'+n,chantier:'MANZAH BOUSKOURA',numero:'IMM '+n,phase:'Fondations',avancement:10,obs:[['Béton semelles 101,33 m³ • longrines 15,14 m³ • dallage 56,28 m³','Béton semelles 99,39 m³ • longrines 17,83 m³ • dallage 53,89 m³','Béton semelles 90,67 m³ • longrines 15,67 m³ • dallage 47,22 m³','Béton semelles 90,18 m³ • longrines 14,28 m³ • dallage 46,22 m³','Béton semelles 99,96 m³ • longrines 19,37 m³ • dallage 52,98 m³'][i]],problemes:'',photo:'',maj:today()})),
-receptions:[],nc:[],docs:[],taches:[],notes:[],historique:[{id:uid(),date:today(),titre:'Métrés MANZAH BOUSKOURA préchargés',detail:'Béton 820,42 m³ (semelles 481,53 + longrines 82,29 + dallage 256,60). Acier 69,50 T (semelles 17,66 T + poteaux avec attentes 44,89 T recouvrement 60Ø + longrines 6,94 T).',chantier:'MANZAH BOUSKOURA'}]};
+let seed={chantiers:[],immeubles:[],receptions:[],nc:[],docs:[],taches:[],notes:[],historique:[]};
 
 /* ---- données : chargement, normalisation, sauvegarde ---- */
 function normalize(db){
@@ -136,7 +134,7 @@ function empty(title,text,btnLabel,btnJs){
 function render(){
  applyTheme();
  let p=(DB.settings&&DB.settings.project)||'';
- let pill=$('#hpill');if(pill)pill.textContent='● '+p;
+ let pill=$('#hpill');if(pill){pill.textContent=p?'● '+p:'';pill.style.display=p?'block':'none'}
  $('#nav').innerHTML=NAV.map(n=>`<button class="${view===n[0]?'on':''}" onclick="go('${n[0]}')">${icon(n[1])}<span class="nl">${esc(n[2])}</span></button>`).join('');
  ({dashboard,chantiers,immeubles,receptions,nc,docs,taches,plus,assistant,rapports,historique,calendrier,
    photos:photosView,memoire:memoireView,carnet:carnetView,agenda:agendaView,corbeille:corbeilleView,
@@ -152,7 +150,7 @@ function dashboard(){
  rec=DB.receptions.filter(r=>r.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)),
  nco=DB.nc.filter(x=>x.statut!=='Clôturée'),ncc=DB.nc.filter(x=>x.statut==='Clôturée'),
  avg=DB.immeubles.length?Math.round(DB.immeubles.reduce((a,x)=>a+(+x.avancement||0),0)/DB.immeubles.length):0;
- $('#app').innerHTML=`<h2>Tableau de bord</h2><div class="grid">
+ $('#app').innerHTML=`<h2>Tableau de bord</h2>${DB.chantiers.length?'':`<div class="card hero" style="padding:20px"><h3>Bienvenue</h3><p class="muted">Aucun chantier pour l'instant. Créez votre premier projet : son nom, le maître d'ouvrage et l'entreprise. Ensuite vous ajouterez les immeubles, les réceptions et les non-conformités.</p><div class="row" style="margin-top:12px"><button onclick="editItem('chantiers')">+ Créer mon premier chantier</button></div></div>`}<div class="grid">
  ${[['Tâches du jour',td.length,'task'],['En retard',late.length,'warn'],['Réceptions à venir',rec.length,'check'],['NC ouvertes',nco.length,'shield'],['NC clôturées',ncc.length,'check'],['Avancement moyen',avg+' %','building']].map(x=>card(`<div class="ico">${icon(x[2])}</div><div class="stat">${x[1]}</div><div class="muted">${esc(x[0])}</div>`)).join('')}</div>
  ${card(`<h3>Avancement global</h3><div class="bar"><i style="width:${Math.min(100,avg)}%"></i></div><p class="muted">${DB.chantiers.filter(c=>!c.archive).length} chantier(s) actif(s) • ${DB.immeubles.length} immeuble(s) suivi(s) • Projet : ${esc(DB.settings.project||'')}</p>`)}
  ${card(`<h3>Prochaines réceptions</h3>${rec.length?rec.slice(0,5).map(r=>`<p><b>${esc(r.type)}</b> — ${esc(r.immeuble)}<br><span class="muted">${esc(r.date)} • ${esc(r.resultat)}</span></p>`).join(''):'<p class="muted">Aucune réception programmée.</p>'}`)}
@@ -502,7 +500,7 @@ function saveItem(e,coll,id){
  e.preventDefault();
  let fd=new FormData(e.target),it=DB[coll].find(x=>x.id===id)||{id};
  FIELDS[coll].forEach(f=>{let v=fd.get(f[0]);it[f[0]]=typeof v==='string'?v.trim():v});
- if(coll==='chantiers')it.archive=(it.archive==='Archivé'||it.archive==='true');
+ if(coll==='chantiers'){it.archive=(it.archive==='Archivé'||it.archive==='true');if(!DB.settings.project)DB.settings.project=it.nom}
  if(coll==='immeubles'){it.maj=today();let a=Number(it.avancement);if(isNaN(a)||a<0||a>100)return formError(e,'avancement','L\'avancement doit être un nombre entre 0 et 100.');it.avancement=a}
  for(let k of (REQUIRED[coll]||[])){
   if(!it[k]||String(it[k]).trim()===''){return formError(e,k,'Ce champ est obligatoire : '+LABEL[k]+'.')}
@@ -775,7 +773,7 @@ function parametresView(){
  let s=DB.settings,used=storageUsed(),pct=Math.min(100,Math.round(used/(5*1024*1024)*100));
  $('#app').innerHTML=`<h2>Paramètres</h2>
  ${card(`<label>Apparence</label><select onchange="setSetting('theme',this.value)"><option value="light" ${s.theme==='light'?'selected':''}>Clair</option><option value="dark" ${s.theme==='dark'?'selected':''}>Sombre</option><option value="auto" ${s.theme==='auto'?'selected':''}>Automatique (téléphone)</option></select>
- <label>Projet actif</label><select onchange="setSetting('project',this.value)">${DB.chantiers.map(c=>`<option ${s.project===c.nom?'selected':''}>${esc(c.nom)}</option>`).join('')}</select>
+ ${DB.chantiers.length?`<label>Projet actif</label><select onchange="setSetting('project',this.value)">${DB.chantiers.map(c=>`<option ${s.project===c.nom?'selected':''}>${esc(c.nom)}</option>`).join('')}</select>`:'<p class="muted">Aucun chantier pour l\'instant. Créez-en un depuis l\'onglet Chantiers ou le bouton +.</p><div class="row"><button class="alt" onclick="editItem(\'chantiers\')">+ Créer un chantier</button></div>'}
  <label>Rédacteur des documents</label><input value="${esc(s.redacteur||'')}" onchange="setSetting('redacteur',this.value)">`)}
  ${card(`<h3>Statistiques</h3><p>Réceptions : ${DB.receptions.length} • NC ouvertes : ${DB.nc.filter(x=>x.statut!=='Clôturée').length} • NC clôturées : ${DB.nc.filter(x=>x.statut==='Clôturée').length}<br>
  Tâches terminées : ${DB.taches.filter(t=>t.statut==='Terminée').length}/${DB.taches.length} • Photos : ${DB.photos.length} • Documents : ${DB.docs.length} • MA MÉMOIRE : ${DB.memoire.length}</p>
