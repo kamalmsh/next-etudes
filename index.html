@@ -49,14 +49,14 @@ body.dark button.alt{background:#1b3555;color:#cfe8ff}body.dark .empty{color:#a9
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=(d=new Date())=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const VERSION='3.2';
+const VERSION='3.1';
 const PHASES=["Fondations","Semelles","Longrines","Remblai sous dallage","Dallage","Poteaux","Voiles","Plancher haut RDC","1er étage","2ème étage","3ème étage","4ème étage","Terrasse"];
 const RECEPT=["Fonds de fouille","Béton de propreté","Coffrage et ferraillage des fondations","Longrines","Dallage","Poteaux et voiles","Coffrage et ferraillage des planchers","Avant coulage du béton","Topographique"];
 const CATS=["Plans d'architecture","Plans de structure et béton armé","Plans de coffrage","Plans de ferraillage","Plans de masse","CPS","Notes de calcul","Rapports de chantier","Rapports qualité","PV de réception","Fiches de non-conformité","Fiches techniques","Modes opératoires","Photos","Correspondances","Autres documents"];
 const GRAVITE=["Majeure","Modérée","À évaluer"];
 const COLLS=['chantiers','immeubles','receptions','nc','docs','taches','notes','historique','photos','memoire','dossiers','carnet','agenda','checklists','corbeille'];
 let seed={chantiers:[{id:'manzah',nom:'MANZAH BOUSKOURA',maitre:'Mohammed Bouzoubaa',entreprise:'BECOM',bet:'NEXT ÉTUDES',architecte:'',adresse:'Bouskoura, Casablanca',debut:'',infos:'17 immeubles R+4. Métrés préchargés IMM 10, 11, 12, 16 et 17 : béton total 820,42 m³, acier semelles+poteaux+longrines 69,50 T.',photo:'',archive:false}],
-immeubles:[10,11,12,16,17].map((n,i)=>({id:'imm'+n,chantier:'MANZAH BOUSKOURA',numero:'IMM '+n,phase:'Fondations',obs:[['Béton semelles 101,33 m³ • longrines 15,14 m³ • dallage 56,28 m³','Béton semelles 99,39 m³ • longrines 17,83 m³ • dallage 53,89 m³','Béton semelles 90,67 m³ • longrines 15,67 m³ • dallage 47,22 m³','Béton semelles 90,18 m³ • longrines 14,28 m³ • dallage 46,22 m³','Béton semelles 99,96 m³ • longrines 19,37 m³ • dallage 52,98 m³'][i]],problemes:'',photo:'',maj:today()})),
+immeubles:[10,11,12,16,17].map((n,i)=>({id:'imm'+n,chantier:'MANZAH BOUSKOURA',numero:'IMM '+n,phase:'Fondations',avancement:10,obs:[['Béton semelles 101,33 m³ • longrines 15,14 m³ • dallage 56,28 m³','Béton semelles 99,39 m³ • longrines 17,83 m³ • dallage 53,89 m³','Béton semelles 90,67 m³ • longrines 15,67 m³ • dallage 47,22 m³','Béton semelles 90,18 m³ • longrines 14,28 m³ • dallage 46,22 m³','Béton semelles 99,96 m³ • longrines 19,37 m³ • dallage 52,98 m³'][i]],problemes:'',photo:'',maj:today()})),
 receptions:[],nc:[],docs:[],taches:[],notes:[],historique:[{id:uid(),date:today(),titre:'Métrés MANZAH BOUSKOURA préchargés',detail:'Béton 820,42 m³ (semelles 481,53 + longrines 82,29 + dallage 256,60). Acier 69,50 T (semelles 17,66 T + poteaux avec attentes 44,89 T recouvrement 60Ø + longrines 6,94 T).',chantier:'MANZAH BOUSKOURA'}]};
 
 /* ---- données : chargement, normalisation, sauvegarde ---- */
@@ -149,10 +149,11 @@ function dashboard(){
  let td=DB.taches.filter(t=>t.echeance===today()&&t.statut!=='Terminée'),
  late=DB.taches.filter(t=>t.echeance&&t.echeance<today()&&t.statut!=='Terminée'),
  rec=DB.receptions.filter(r=>r.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)),
- nco=DB.nc.filter(x=>x.statut!=='Clôturée'),ncc=DB.nc.filter(x=>x.statut==='Clôturée');
+ nco=DB.nc.filter(x=>x.statut!=='Clôturée'),ncc=DB.nc.filter(x=>x.statut==='Clôturée'),
+ avg=DB.immeubles.length?Math.round(DB.immeubles.reduce((a,x)=>a+(+x.avancement||0),0)/DB.immeubles.length):0;
  $('#app').innerHTML=`<h2>Tableau de bord</h2><div class="grid">
- ${[['Tâches du jour',td.length,'task'],['En retard',late.length,'warn'],['Réceptions à venir',rec.length,'check'],['NC ouvertes',nco.length,'shield'],['NC clôturées',ncc.length,'check']].map(x=>card(`<div class="ico">${icon(x[2])}</div><div class="stat">${x[1]}</div><div class="muted">${esc(x[0])}</div>`)).join('')}</div>
- ${card(`<h3>Chantiers suivis</h3><p class="muted">${DB.chantiers.filter(c=>!c.archive).length} chantier(s) actif(s) • ${DB.immeubles.length} immeuble(s) suivi(s) • Projet : ${esc(DB.settings.project||'')}</p>`)}
+ ${[['Tâches du jour',td.length,'task'],['En retard',late.length,'warn'],['Réceptions à venir',rec.length,'check'],['NC ouvertes',nco.length,'shield'],['NC clôturées',ncc.length,'check'],['Avancement moyen',avg+' %','building']].map(x=>card(`<div class="ico">${icon(x[2])}</div><div class="stat">${x[1]}</div><div class="muted">${esc(x[0])}</div>`)).join('')}</div>
+ ${card(`<h3>Avancement global</h3><div class="bar"><i style="width:${Math.min(100,avg)}%"></i></div><p class="muted">${DB.chantiers.filter(c=>!c.archive).length} chantier(s) actif(s) • ${DB.immeubles.length} immeuble(s) suivi(s) • Projet : ${esc(DB.settings.project||'')}</p>`)}
  ${card(`<h3>Prochaines réceptions</h3>${rec.length?rec.slice(0,5).map(r=>`<p><b>${esc(r.type)}</b> — ${esc(r.immeuble)}<br><span class="muted">${esc(r.date)} • ${esc(r.resultat)}</span></p>`).join(''):'<p class="muted">Aucune réception programmée.</p>'}`)}
  ${card(`<h3>À ne pas oublier</h3>${DB.notes.filter(n=>!n.fait).slice(0,5).map(n=>`<p>${esc(n.texte)} <span class="muted">${esc(n.date||'')}</span></p>`).join('')||'<p class="muted">Rien pour le moment.</p>'}`)}
  ${card(`<h3>Derniers documents</h3>${DB.docs.slice(-5).reverse().map(d=>`<p><b>${esc(d.nom)}</b><br><span class="muted">${esc(d.categorie)} • ${esc(d.chantier)}</span></p>`).join('')||'<p class="muted">Aucun document importé.</p>'}`)}
@@ -201,9 +202,9 @@ function chantiers(){
 /* ---- immeubles ---- */
 function immeubles(){
  let list=DB.immeubles.filter(x=>match(x)).sort((a,b)=>String(a.numero).localeCompare(String(b.numero),'fr',{numeric:true}));
- $('#app').innerHTML=listHead('Immeubles','immeubles')+
- (list.length?list.map(x=>card(`<div class="row"><h3 class="sp">${esc(x.numero)}</h3><span class="badge">${esc(x.phase)}</span></div>
- <p class="muted">${esc(x.chantier)} • Mise à jour ${esc(x.maj||'')}</p><p>${esc(x.obs||'')}</p>${x.problemes?`<p><span class="badge red">Problème</span> ${esc(x.problemes)}</p>`:''}${x.photo?`<img class="ph" src="${esc(x.photo)}">`:''}${itemActions('immeubles',x.id)}`)).join(''):empty('Aucun immeuble','Ajoutez les immeubles du chantier pour suivre leur phase et leurs observations.','+ Ajouter un immeuble',"editItem('immeubles')"));
+ $('#app').innerHTML=listHead('Immeubles & avancement','immeubles')+
+ (list.length?list.map(x=>card(`<div class="row"><h3 class="sp">${esc(x.numero)}</h3><span class="badge">${esc(x.phase)}</span><b>${x.avancement||0} %</b></div>
+ <div class="bar"><i style="width:${Math.min(100,+x.avancement||0)}%"></i></div><p class="muted">${esc(x.chantier)} • Mise à jour ${esc(x.maj||'')}</p><p>${esc(x.obs||'')}</p>${x.problemes?`<p><span class="badge red">Problème</span> ${esc(x.problemes)}</p>`:''}${x.photo?`<img class="ph" src="${esc(x.photo)}">`:''}${itemActions('immeubles',x.id)}`)).join(''):empty('Aucun immeuble','Ajoutez les immeubles du chantier pour suivre leur phase et leur avancement.','+ Ajouter un immeuble',"editItem('immeubles')"));
 }
 /* ---- réceptions ---- */
 function receptions(){
@@ -387,8 +388,8 @@ function reportText(type,ch,obs){
  if(type==='hebdo')add('Période : du '+from+' au '+today());
  add('Rédigé par : '+(DB.settings.redacteur||'Kamal Moushi'));add('');
  if(type==='avancement'||type==='hebdo'||type==='journalier'||type==='qualite'){
-  add('Situation des immeubles :');
-  DB.immeubles.forEach(x=>{wrap('- '+x.numero+' : phase '+x.phase+(x.problemes?' — problème : '+x.problemes:''),92).forEach(add)});
+  add('Avancement par immeuble :');
+  DB.immeubles.forEach(x=>{wrap('- '+x.numero+' : '+x.phase+', '+(x.avancement||0)+' %'+(x.problemes?' — problème : '+x.problemes:''),92).forEach(add)});
   add('');
  }
  if(type==='qualite'||type==='reserves'){
@@ -457,7 +458,7 @@ function downloadDoc(title,body,fmt){
 /* ---- formulaires ---- */
 const FIELDS={
  chantiers:[['nom','Nom du chantier','text'],['maitre','Maître d\'ouvrage','text'],['entreprise','Entreprise','text'],['bet','Bureau d\'études','text'],['architecte','Architecte','text'],['adresse','Adresse / localisation','text'],['debut','Date de début','date'],['infos','Informations générales','textarea'],['photo','Photo du chantier','photo'],['archive','Statut du chantier','archive']],
- immeubles:[['chantier','Chantier','text'],['numero','Numéro immeuble','text'],['phase','Phase','phase'],['obs','Observations','textarea'],['problemes','Problèmes constatés','textarea'],['photo','Photo avant / après','photo']],
+ immeubles:[['chantier','Chantier','text'],['numero','Numéro immeuble','text'],['phase','Phase','phase'],['avancement','Avancement (%)','number'],['obs','Observations','textarea'],['problemes','Problèmes constatés','textarea'],['photo','Photo avant / après','photo']],
  receptions:[['chantier','Chantier','text'],['immeuble','Immeuble','text'],['type','Type de réception','recept'],['date','Date','date'],['resultat','Résultat','resultat'],['observations','Observations','textarea'],['reserves','Réserves émises','textarea'],['recommandations','Recommandations','textarea'],['responsable','Responsable','text'],['pv','PV associé (n°)','text'],['coulage','Date de coulage (suivi 28 j)','date'],['photo','Photo','photo']],
  nc:[['numero','Numéro NC','text'],['chantier','Chantier','text'],['immeuble','Immeuble','text'],['element','Élément concerné','text'],['date','Date','date'],['description','Description du problème','textarea'],['gravite','Gravité','gravite'],['risques','Risques identifiés','textarea'],['action','Action corrective demandée','textarea'],['mode','Mode opératoire de reprise','textarea'],['verif','Vérification après reprise','textarea'],['validation','Validation du BET','text'],['statut','Statut','ncstatut'],['photo','Photo','photo']],
  docs:[['nom','Nom','text'],['categorie','Catégorie','cat'],['chantier','Chantier','text'],['motscles','Immeuble / mots-clés','text'],['commentaire','Commentaire personnel','textarea'],['statut','Statut','docstatut'],['version','Version','text']],
@@ -482,7 +483,7 @@ function fieldHTML(f,it){
 }
 function editItem(coll,id){
  let it=id?Object.assign({},DB[coll].find(x=>x.id===id)||{}):null;
- if(!it||!it.id)it={id:uid(),chantier:DB.settings.project||'',date:today(),echeance:today(),bet:'NEXT ÉTUDES',statut:coll==='nc'?'Ouverte':coll==='taches'?'À faire':'À consulter',resultat:'En attente',priorite:'Moyenne',gravite:'À évaluer',phase:'Fondations',archive:'Non',type:coll==='receptions'?RECEPT[0]:''};
+ if(!it||!it.id)it={id:uid(),chantier:DB.settings.project||'',date:today(),echeance:today(),bet:'NEXT ÉTUDES',statut:coll==='nc'?'Ouverte':coll==='taches'?'À faire':'À consulter',resultat:'En attente',priorite:'Moyenne',gravite:'À évaluer',phase:'Fondations',avancement:0,archive:'Non',type:coll==='receptions'?RECEPT[0]:''};
  if(coll==='nc'&&!id)it.numero=nextNCNumber();
  if(coll==='chantiers')it.archive=(it.archive===true||it.archive==='true')?'Archivé':'Non';
  if(coll==='notes'&&!it.date)it.date=today();
@@ -501,7 +502,7 @@ function saveItem(e,coll,id){
  let fd=new FormData(e.target),it=DB[coll].find(x=>x.id===id)||{id};
  FIELDS[coll].forEach(f=>{let v=fd.get(f[0]);it[f[0]]=typeof v==='string'?v.trim():v});
  if(coll==='chantiers')it.archive=(it.archive==='Archivé'||it.archive==='true');
- if(coll==='immeubles')it.maj=today();
+ if(coll==='immeubles'){it.maj=today();let a=Number(it.avancement);if(isNaN(a)||a<0||a>100)return formError(e,'avancement','L\'avancement doit être un nombre entre 0 et 100.');it.avancement=a}
  for(let k of (REQUIRED[coll]||[])){
   if(!it[k]||String(it[k]).trim()===''){return formError(e,k,'Ce champ est obligatoire : '+LABEL[k]+'.')}
  }
