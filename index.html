@@ -55,7 +55,7 @@ body.dark button.alt{background:#1b3555;color:#cfe8ff}body.dark .empty{color:#a9
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=(d=new Date())=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const VERSION='3.3';
+const VERSION='3.4';
 const PHASES=["Fondations","Semelles","Longrines","Remblai sous dallage","Dallage","Poteaux","Voiles","Plancher haut RDC","1er étage","2ème étage","3ème étage","4ème étage","Terrasse"];
 const RECEPT=["Fonds de fouille","Béton de propreté","Coffrage et ferraillage des fondations","Longrines","Dallage","Poteaux et voiles","Coffrage et ferraillage des planchers","Avant coulage du béton","Topographique"];
 const CATS=["Plans d'architecture","Plans de structure et béton armé","Plans de coffrage","Plans de ferraillage","Plans de masse","CPS","Notes de calcul","Rapports de chantier","Rapports qualité","PV de réception","Fiches de non-conformité","Fiches techniques","Modes opératoires","Photos","Correspondances","Autres documents"];
@@ -540,11 +540,40 @@ function formError(e,name,msg){
  notify(msg);return false;
 }
 function delItem(coll,id){
+ if(coll==='chantiers')return deleteChantier(id);
  if(!confirm('Mettre à la corbeille ? Vous pourrez le restaurer depuis Plus → Corbeille.'))return;
  let it=DB[coll].find(x=>x.id===id);if(!it)return;
  DB.corbeille.push({id:uid(),coll,item:it,deletedAt:new Date().toISOString(),label:it.nom||it.titre||it.numero||it.texte||coll});
  DB[coll]=DB[coll].filter(x=>x.id!==id);
  logHist('Suppression (corbeille)',coll+' '+(it.nom||it.titre||id));save();render();
+}
+function deleteChantier(id){
+ let c=DB.chantiers.find(x=>x.id===id);if(!c)return;
+ let nom=c.nom;
+ let n=DB.immeubles.filter(x=>x.chantier===nom).length,
+     r=DB.receptions.filter(x=>x.chantier===nom).length,
+     q=DB.nc.filter(x=>x.chantier===nom).length,
+     t=DB.taches.filter(x=>x.chantier===nom).length,
+     d=DB.docs.filter(x=>x.chantier===nom).length,
+     ph=DB.photos.filter(x=>x.chantier===nom).length,
+     j=DB.historique.filter(x=>x.chantier===nom).length;
+ if(!confirm('Supprimer définitivement « '+nom+' » ?\n\nSes données seront supprimées avec lui : '+n+' immeuble(s), '+r+' réception(s), '+q+' NC, '+t+' tâche(s), '+d+' document(s), '+ph+' photo(s), '+j+' ligne(s) de journal.\n\nCette action est irréversible.'))return;
+ if(!confirm('Dernière confirmation : effacer « '+nom+' » et tout ce qui s\'y rattache ?'))return;
+ DB.chantiers=DB.chantiers.filter(x=>x.id!==id);
+ DB.immeubles=DB.immeubles.filter(x=>x.chantier!==nom);
+ DB.receptions=DB.receptions.filter(x=>x.chantier!==nom);
+ DB.nc=DB.nc.filter(x=>x.chantier!==nom);
+ DB.taches=DB.taches.filter(x=>x.chantier!==nom);
+ DB.docs=DB.docs.filter(x=>x.chantier!==nom);
+ DB.photos=DB.photos.filter(x=>x.chantier!==nom);
+ DB.historique=DB.historique.filter(x=>x.chantier!==nom);
+ DB.corbeille=DB.corbeille.filter(x=>{
+  let it=x.item||{};
+  return !(it.chantier===nom||it.nom===nom||x.label===nom||(x.coll==='immeubles'&&it.chantier===nom));
+ });
+ if(DB.settings.project===nom)DB.settings.project=DB.chantiers.length?DB.chantiers[0].nom:'';
+ DB.memoire=DB.memoire.filter(x=>x.projet!==nom);
+ save();render();notify('Chantier supprimé');
 }
 function quickAdd(){
  dlg.innerHTML=`<h2>Ajouter</h2><div class="quick">
@@ -819,10 +848,23 @@ function checkItem(id,i){let c=DB.checklists.find(x=>x.id===id);if(!c)return;c.d
 /* ---- corbeille ---- */
 function corbeilleView(){
  let list=DB.corbeille.slice().reverse();
- $('#app').innerHTML=`<h2>Corbeille</h2>`+(list.length?list.map(x=>card(`<h3>${esc(x.label)}</h3><p class="muted">${esc(x.coll)} • ${esc((x.deletedAt||'').slice(0,16).replace('T',' '))}</p>
+ $('#app').innerHTML=`<div class="row"><h2 class="sp">Corbeille</h2>${list.length?`<button class="danger" onclick="emptyTrash()">Vider la corbeille</button>`:''}</div>`+(list.length?list.map(x=>card(`<h3>${esc(x.label)}</h3><p class="muted">${esc(x.coll)} • ${esc((x.deletedAt||'').slice(0,16).replace('T',' '))}</p>
  <div class="row"><button class="small" onclick="restoreTrash('${x.id}')">Restaurer</button><button class="small danger" onclick="purgeTrash('${x.id}')">Suppression définitive</button></div>`)).join(''):empty('Corbeille vide','Les éléments supprimés restent ici jusqu\'à leur suppression définitive.','',''));
 }
 function restoreTrash(id){let x=DB.corbeille.find(v=>v.id===id);if(!x)return;DB[x.coll]=DB[x.coll]||[];DB[x.coll].push(x.item);DB.corbeille=DB.corbeille.filter(v=>v.id!==id);save();render();notify('Élément restauré')}
+function emptyTrash(){
+ if(!DB.corbeille.length)return notify('La corbeille est déjà vide.');
+ if(!confirm('Vider la corbeille ? Les '+DB.corbeille.length+' élément(s) supprimé(s) seront perdus définitivement.'))return;
+ DB.corbeille=[];save();render();notify('Corbeille vidée');
+}
+function purgeTrashAuto(){
+ let days=Number(DB.settings.purgeDays||0);
+ if(!days)return;
+ let limit=Date.now()-days*864e5;
+ let before=DB.corbeille.length;
+ DB.corbeille=DB.corbeille.filter(x=>{let t=Date.parse(x.deletedAt||0);return !isNaN(t)&&t>limit});
+ if(DB.corbeille.length!==before)save();
+}
 function purgeTrash(id){if(!confirm('Suppression DÉFINITIVE ? Cette action est irréversible.'))return;DB.corbeille=DB.corbeille.filter(v=>v.id!==id);save();render()}
 /* ---- recherche globale ---- */
 function rechercheView(){
@@ -847,10 +889,37 @@ function parametresView(){
  <p class="muted">Dernière sauvegarde manuelle : ${esc((DB.backupMeta.lastManual||'—').slice(0,16).replace('T',' '))}</p>
  <div class="row"><button onclick="manualBackup()">Exporter une sauvegarde</button><label class="btn alt">Restaurer un fichier<input type="file" accept=".json,application/json" hidden onchange="importDB(this)"></label>
  <button class="alt" onclick="undoLast()">Annuler la dernière modification</button></div>`)}
+ ${card(`<h3>Corbeille</h3><p class="muted">Les éléments supprimés restent dans la corbeille jusqu'à leur suppression définitive.</p>
+ <label>Vidage automatique</label><select onchange="setSetting('purgeDays',this.value)">
+ <option value="0" ${String(s.purgeDays||0)==='0'?'selected':''}>Jamais</option>
+ <option value="7" ${String(s.purgeDays||0)==='7'?'selected':''}>Après 7 jours</option>
+ <option value="30" ${String(s.purgeDays||0)==='30'?'selected':''}>Après 30 jours</option>
+ <option value="90" ${String(s.purgeDays||0)==='90'?'selected':''}>Après 90 jours</option></select>
+ <div class="row"><button class="alt" onclick="go('corbeille')">Ouvrir la corbeille</button><button class="alt" onclick="emptyTrash()">Vider maintenant</button></div>`)}
+ ${card(`<h3>Réinitialiser</h3><p class="muted">Efface tout et remet l'application comme à sa première ouverture : chantiers, immeubles, réceptions, NC, tâches, photos, documents, journal et corbeille.</p>
+ <div class="row"><button class="danger" onclick="resetApp()">Réinitialiser l'application</button></div>`)}
  ${card(`<h3>À propos</h3><p class="muted">NEXT ÉTUDES — Assistant Chantier v${VERSION}. Application 100 % locale : aucune donnée ne quitte le téléphone, aucun compte, aucune connexion nécessaire.</p>
  <p class="muted">Assistant local et rapports : ils reprennent uniquement ce que vous avez saisi. Aucune observation technique n'est inventée ; la validation reste celle du BET.</p>`)}`;
 }
 function setSetting(k,v){DB.settings[k]=v;save();render()}
+function resetApp(){
+ dlg.innerHTML=`<h2>Réinitialiser l'application</h2>
+ <p>Tout sera effacé : chantiers, immeubles, réceptions, non-conformités, tâches, notes, photos, documents, journal et corbeille. L'application redeviendra comme à sa première ouverture.</p>
+ <p class="muted">Cette action est irréversible. Si vous voulez garder vos données, exportez d'abord une sauvegarde.</p>
+ <div class="row"><button onclick="manualBackup()">Exporter la sauvegarde d'abord</button></div>
+ <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px"><input type="checkbox" id="resetOk" style="width:auto;margin-top:3px"> <span style="font-weight:600">Je comprends que tout sera effacé définitivement.</span></label>
+ <div class="row" style="margin-top:14px"><button class="danger" onclick="resetConfirm()">Réinitialiser maintenant</button><button class="alt" onclick="dlg.close()">Annuler</button></div>`;
+ dlg.showModal();
+}
+function resetConfirm(){
+ let ok=$('#resetOk');
+ if(!ok||!ok.checked)return notify('Cochez la case pour confirmer.');
+ if(!confirm('Dernière confirmation : tout effacer définitivement ?'))return;
+ try{localStorage.removeItem('nextEtudesDB');localStorage.removeItem('nextEtudesUndo');localStorage.removeItem('nextEtudesAutoBackup')}catch(e){}
+ DB=normalize(JSON.parse(JSON.stringify(seed)));
+ lastSnapshot=JSON.stringify(DB);dirty=false;
+ dlg.close();save();go('dashboard');notify('Application réinitialisée');
+}
 function manualBackup(){DB.backupMeta.lastManual=new Date().toISOString();save();exportDB();render()}
 function exportDB(){
  let txt=JSON.stringify(DB,null,1),name='NEXT-ETUDES-sauvegarde-'+today()+'.json';
@@ -887,6 +956,7 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTh
  let v=(location.hash||'').replace('#/','');
  if(v)view=v;
 })();
+purgeTrashAuto();
 applyTheme();render();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 </script>
