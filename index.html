@@ -55,7 +55,10 @@ body.dark button.alt{background:#1b3555;color:#cfe8ff}body.dark .empty{color:#a9
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=(d=new Date())=>{let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const VERSION='3.4';
+const extOf=n=>String(n||'').split('.').pop().toLowerCase();
+const isCAD=n=>['dwg','dxf'].indexOf(extOf(n))>=0;
+const mimeOf=(n,fallback)=>({dwg:'application/acad',dxf:'application/dxf',pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}[extOf(n)]||fallback||'application/octet-stream');
+const VERSION='3.5';
 const PHASES=["Fondations","Semelles","Longrines","Remblai sous dallage","Dallage","Poteaux","Voiles","Plancher haut RDC","1er étage","2ème étage","3ème étage","4ème étage","Terrasse"];
 const RECEPT=["Fonds de fouille","Béton de propreté","Coffrage et ferraillage des fondations","Longrines","Dallage","Poteaux et voiles","Coffrage et ferraillage des planchers","Avant coulage du béton","Topographique"];
 const CATS=["Plans d'architecture","Plans de structure et béton armé","Plans de coffrage","Plans de ferraillage","Plans de masse","CPS","Notes de calcul","Rapports de chantier","Rapports qualité","PV de réception","Fiches de non-conformité","Fiches techniques","Modes opératoires","Photos","Correspondances","Autres documents"];
@@ -250,7 +253,8 @@ function docs(){
  $('#app').innerHTML=`<div class="row"><h2 class="sp">Documents</h2><button class="alt" onclick="docImportDialog()">+ Importer</button></div>
  ${searchBox('Nom, chantier, immeuble, catégorie…','q')}
  <p class="muted">${DB.docs.length} document(s) — plans, CPS, notes de calcul, PV, fiches techniques.</p>`+
- (list.length?list.map(d=>card(`<h3>${d.favori?'★ ':''}${esc(d.nom)}</h3>
+ (list.length?list.map(d=>card(`<h3>${d.favori?'★ ':''}${esc(d.nom)}${isCAD(d.nom)?' <span class="badge orange">'+extOf(d.nom).toUpperCase()+'</span>':''}</h3>
+ ${isCAD(d.nom)?`<p class="muted">Fichier DWG/DXF stocké dans le projet — non affichable dans l'application.</p>`:''}
  <p class="muted">${esc(d.categorie)} • ${esc(d.chantier)} • ${esc(d.date)}<br>${esc(d.motscles||'')} • ${esc(d.statut||'À consulter')} • Version ${esc(d.version||'1')}</p><p>${esc(d.commentaire||'')}</p>
  ${d.data&&String(d.type||'').startsWith('image/')?`<img class="ph" src="${esc(d.data)}">`:''}
  <div class="row">${d.data?`<button class="small" onclick="openStored('${d.id}')">Ouvrir / enregistrer</button>`:'<span class="muted">Fichier non intégré</span>'}
@@ -258,9 +262,10 @@ function docs(){
 }
 function docImportDialog(){
  dlg.innerHTML=`<h2>Importer un document</h2><form onsubmit="return submitDocImport(event)">
- <label>Fichier (PDF, Word, Excel, image)</label>
- <label class="btn" style="width:100%">Choisir un fichier<input type="file" id="fileIn" hidden onchange="docPicked(this)"></label>
+ <label>Fichier (PDF, Word, Excel, image, DWG, DXF)</label>
+ <label class="btn" style="width:100%">Choisir un fichier<input type="file" id="fileIn" hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf,image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/acad,application/dxf,image/vnd.dwg,image/vnd.dxf,application/x-acad" onchange="docPicked(this)"></label>
  <p class="muted" id="docPickedName">Aucun fichier choisi.</p>
+ <p class="muted">Les fichiers DWG et DXF sont enregistrés dans le projet comme les autres documents ; ils ne s'affichent pas dans l'application.</p>
  <label>Catégorie</label><select name="categorie">${CATS.map(c=>`<option>${c}</option>`).join('')}</select>
  <label>Chantier</label><input name="chantier" value="${esc(DB.settings.project||'')}">
  <label>Immeuble / mots-clés</label><input name="motscles" placeholder="IMM 10, ferraillage…">
@@ -279,13 +284,49 @@ function submitDocImport(e){
  let fd=new FormData(e.target),f=pendingDoc,r=new FileReader();
  r.onload=()=>{
   let keep=f.size<3500000;
-  DB.docs.push({id:uid(),nom:f.name,type:f.type||'application/octet-stream',taille:f.size,categorie:fd.get('categorie'),chantier:fd.get('chantier'),motscles:fd.get('motscles'),commentaire:fd.get('commentaire'),statut:'À consulter',version:'1',favori:false,date:today(),data:keep?r.result:''});
+  DB.docs.push({id:uid(),nom:f.name,type:mimeOf(f.name,f.type),taille:f.size,categorie:fd.get('categorie'),chantier:fd.get('chantier'),motscles:fd.get('motscles'),commentaire:fd.get('commentaire'),statut:'À consulter',version:'1',favori:false,date:today(),data:keep?r.result:''});
   if(!keep)notify('Fichier volumineux : fiche créée sans copie intégrée.');
   logHist('Document ajouté',f.name);pendingDoc=null;
   if(save()){dlg.close();go('docs');notify('Document importé')}
  };
  r.readAsDataURL(f);return false;
 }
+/* ---- fichiers reçus par partage Android (WhatsApp, explorateur de fichiers) ---- */
+function docCategoriePartage(nom){
+ let e=extOf(nom);
+ if(e==='dwg'||e==='dxf')return "Plans d'architecture";
+ if(['jpg','jpeg','png','webp','heic','gif'].indexOf(e)>=0)return 'Photos';
+ return 'Autres documents';
+}
+function neImportShared(list){
+ if(!list||!list.length)return 0;
+ let added=0,nonStocke=[];
+ list.forEach(s=>{
+  if(!s||!s.name)return;
+  let keep=!!s.data&&s.size<3500000;
+  let mime=(s.mime&&s.mime!=='null')?s.mime:mimeOf(s.name);
+  DB.docs.push({id:uid(),nom:s.name,type:mimeOf(s.name,mime),taille:s.size||0,categorie:docCategoriePartage(s.name),chantier:DB.settings.project||'',motscles:'',commentaire:'Reçu par partage Android',statut:'À consulter',version:'1',favori:false,date:today(),data:keep?('data:'+mime+';base64,'+s.data):''});
+  if(!keep)nonStocke.push(s.name);
+  added++;
+ });
+ if(!added)return 0;
+ logHist('Document ajouté',added===1?list[0].name:added+' fichiers partagés');
+ if(save()){
+  go('docs');
+  notify(added===1?'Fichier reçu par partage : '+list[0].name:added+' fichiers reçus par partage');
+ }
+ if(nonStocke.length)setTimeout(()=>notify('Fichier volumineux : fiche créée sans copie intégrée.'),1800);
+ return added;
+}
+function neShared(){
+ try{
+  if(!(window.Android&&Android.takeShared))return;
+  let raw=Android.takeShared();
+  if(!raw||raw==='[]')return;
+  neImportShared(JSON.parse(raw));
+ }catch(e){}
+}
+window.__neShare=neShared;
 function toggleFav(id){let d=DB.docs.find(x=>x.id===id);if(!d)return;d.favori=!d.favori;save();render()}
 function openStored(id){
  let d=DB.docs.find(x=>x.id===id)||DB.memoire.find(x=>x.id===id);if(!d||!d.data)return notify('Fichier non intégré : gardez l\'original sur le téléphone.');
@@ -294,7 +335,8 @@ function openStored(id){
   try{
    let m=String(d.data).match(/^data:([^;,]+)[^,]*,(.*)$/);
    if(!m)throw new Error('format');
-   Android.saveBytes(name,m[1]||'application/octet-stream',base64ToBytes(m[2]));
+   let mt=(m[1]&&m[1]!=='application/octet-stream')?m[1]:mimeOf(name);
+   Android.saveBytes(name,mt,base64ToBytes(m[2]));
    return;
   }catch(e){}
  }
@@ -958,6 +1000,7 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTh
 })();
 purgeTrashAuto();
 applyTheme();render();
+neShared();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 </script>
 </body></html>
